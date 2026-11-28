@@ -30,22 +30,13 @@ export default function FeaturedProjectCard({
         <article
             className={`grid grid-cols-1 rounded-xl ${compact
                 ? "grid-rows-[auto_1fr] overflow-hidden border border-outline bg-surface"
-                : "style-section items-center gap-6 lg:grid-cols-2"
+                : "group items-center gap-6 border-b border-outline pb-8 last:border-b-0 last:pb-0 lg:grid-cols-2 lg:gap-10"
                 }`}
         >
             <div
                 className={`flex min-w-0 flex-col items-start gap-3 ${compact ? "h-full p-4" : ""
                     }`}
             >
-                {!compact && (
-                    <div className="flex flex-wrap items-center gap-2 text-xs lg:text-sm font-semibold tracking-wide">
-                        <span className="uppercase text-gold-light">{translation.t("projectCard.featured")}</span>
-                        <span aria-hidden="true" className="text-subtle">·</span>
-                        <time dateTime={project.date} className="text-muted">
-                            {project.date.slice(0, 4)}
-                        </time>
-                    </div>
-                )}
 
                 <h3
                     className={`font-heading font-bold leading-tight tracking-tight ${compact ? "text-xl" : "text-2xl md:text-3xl"
@@ -53,6 +44,15 @@ export default function FeaturedProjectCard({
                 >
                     {title}
                 </h3>
+
+                {!compact && (
+                    <time
+                        dateTime={project.date}
+                        className="text-sm font-semibold text-gold"
+                    >
+                        {project.date.slice(0, 4)}
+                    </time>
+                )}
 
                 <p
                     className={`leading-relaxed text-muted ${compact ? "text-base" : "text-sm md:text-base lg:text-lg"
@@ -64,7 +64,7 @@ export default function FeaturedProjectCard({
                 {!compact && (
                     <ul className="flex flex-wrap gap-2 pt-1" aria-label={translation.t("projectCard.technologiesLabel", { title })}>
                         {project.technologies.map((technology) => (
-                            <li key={technology} className="rounded border border-gold/20 bg-outline px-2.5 py-1 text-xs lg:text-sm font-medium text-gold-light shadow-sm">
+                            <li key={technology} className="rounded-md border border-outline bg-surface px-2.5 py-1 text-xs font-medium text-muted">
                                 {technology}
                             </li>
                         ))}
@@ -74,7 +74,7 @@ export default function FeaturedProjectCard({
                 <div
                     className={`flex gap-3 ${compact
                         ? "mt-auto w-full flex-col pt-3 lg:flex-row lg:flex-wrap"
-                        : "mt-3 items-center"
+                        : "mt-3 flex-wrap items-center"
                         }`}
                 >
                     <a
@@ -95,12 +95,12 @@ export default function FeaturedProjectCard({
                         className={
                             compact
                                 ? "action-button w-full border-muted bg-background text-foreground hover:border-gold hover:text-gold-light lg:w-auto"
-                                : "action-button action-social"
+                                : "action-button gap-2 border-muted bg-background text-foreground hover:border-gold hover:text-gold-light"
                         }
                         aria-label={translation.t("projectCard.repositoryLabel", { title })}
                     >
                         <FaGithub size={22} aria-hidden="true" />
-                        {compact && <span>GitHub</span>}
+                        <span>GitHub</span>
                     </a>
                 </div>
             </div>
@@ -108,7 +108,7 @@ export default function FeaturedProjectCard({
                 className={
                     compact
                         ? "-order-1 w-full overflow-hidden"
-                        : "mx-auto w-full max-w-md overflow-hidden rounded-lg border border-outline lg:w-9/10"
+                        : "-order-1 aspect-[600/233] w-full overflow-hidden rounded-lg border border-outline lg:group-[:nth-of-type(even)]:order-1"
                 }
             >
                 <Image
@@ -117,7 +117,7 @@ export default function FeaturedProjectCard({
                     width={project.imageWidth}
                     height={project.imageHeight}
                     sizes="(min-width: 1024px) 448px, (min-width: 480px) 448px, 100vw"
-                    className="block h-auto w-full"
+                    className={compact ? "block h-auto w-full" : "block h-full w-full object-cover"}
                 />
             </div>
         </article>

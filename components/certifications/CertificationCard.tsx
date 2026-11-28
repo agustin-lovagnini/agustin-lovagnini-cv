@@ -22,7 +22,7 @@ export default function CertificationCard({ certification, }: CertificationCardP
     });
 
     return (
-        <article className="flex h-full min-w-0 flex-col gap-3 style-section p-4 rounded-xl">
+        <article className="flex h-full min-w-0 flex-col gap-3 rounded-xl border border-outline bg-surface p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-gold font-bold uppercase text-xs lg:text-sm">
                     {certification.institution}
@@ -37,16 +37,16 @@ export default function CertificationCard({ certification, }: CertificationCardP
                 {title}
             </h4>
 
-            <p className="text-sm lg:text-lg leading-relaxed text-muted">
+            <p className="text-sm leading-relaxed text-muted">
                 {description}
             </p>
 
-            <div className="mt-auto flex justify-center pt-2">
+            <div className="mt-auto flex justify-start pt-2">
                 <a
                     href={certification.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="action-button action-primary whitespace-normal text-center"
+                    className="action-button w-full whitespace-normal border-gold/40 bg-background text-center text-gold-light hover:border-gold hover:bg-gold/10 sm:w-auto"
                     aria-label={t("certifications.viewCertificateLabel", { title })}
                 >
                     {t("certifications.viewCertificate")}

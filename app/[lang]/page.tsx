@@ -143,7 +143,7 @@ export default async function Home({
               href="https://drive.google.com/file/d/1IqUTZjc_qskEoOR5iyi07wqiAYtlPn_V/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              className="action-button flex-1 border-outline bg-surface text-foreground md:flex-none"
+              className="action-button action-social w-auto flex-1 gap-2 px-4 sm:w-auto sm:gap-2 md:flex-none"
               aria-label={translation.t("home.viewCvLabel")}
             >
               <FileText size={22} className="shrink-0" aria-hidden="true" />

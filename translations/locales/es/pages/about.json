@@ -57,7 +57,7 @@
       "academicDescription": "Coderhouse · Cursos y carrera aprobados.",
       "complementaryTitle": "Certificaciones complementarias",
       "complementaryDescription": "freeCodeCamp · Formación práctica y autodidacta.",
-      "showMore": "Ver más",
+      "showMore": "Ver las {{count}} certificaciones",
       "showLess": "Ver menos"
     },
     "contactInvitation": {

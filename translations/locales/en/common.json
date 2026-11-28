@@ -12,6 +12,8 @@
   "projectCard": {
     "featured": "Featured project",
     "viewProject": "View project",
+    "viewPage": "View website",
+    "viewPageLabel": "View website: {{title}} (opens in a new tab)",
     "technologiesLabel": "Technologies used in {{title}}",
     "demoLabel": "View project: {{title}} (opens in a new tab)",
     "repositoryLabel": "View GitHub repository: {{title}} (opens in a new tab)",

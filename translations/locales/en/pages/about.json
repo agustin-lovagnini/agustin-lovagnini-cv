@@ -57,7 +57,7 @@
       "academicDescription": "Coderhouse · Completed courses and career program.",
       "complementaryTitle": "Additional Certifications",
       "complementaryDescription": "freeCodeCamp · Practical, self-directed learning.",
-      "showMore": "Show more",
+      "showMore": "View all {{count}} certifications",
       "showLess": "Show less"
     },
     "contactInvitation": {

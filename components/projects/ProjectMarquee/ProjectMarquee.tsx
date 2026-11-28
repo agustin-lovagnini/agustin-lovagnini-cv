@@ -18,6 +18,7 @@ export default function ProjectMarquee({
 }: ProjectMarqueeProps) {
     const marqueeRef = useRef<HTMLDivElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [mobilePaused, setMobilePaused] = useState(false);
 
     // NOTE - Guarda hasta cuándo se pausa el avance sin provocar un renderizado al cambiar el plazo.
     const pauseUntilRef = useRef(0);
@@ -45,8 +46,9 @@ export default function ProjectMarquee({
         );
 
         const intervalId = window.setInterval(() => {
-            if (!mobile.matches || reducedMotion.matches) return;
+            if (!mobile.matches || reducedMotion.matches || mobilePaused) return;
             if (Date.now() < pauseUntilRef.current) return;
+            if (marquee.matches(":focus-within")) return;
 
             // NOTE - El ancho total menos el visible indica cuánto puede desplazarse la fila hasta el final.
             const maximumScroll = marquee.scrollWidth - marquee.clientWidth;
@@ -58,7 +60,7 @@ export default function ProjectMarquee({
 
         // NOTE - React cancela este temporizador al limpiar el efecto, por ejemplo al retirar el componente.
         return () => window.clearInterval(intervalId);
-    }, []);
+    }, [mobilePaused]);
 
     // NOTE - Mientras el dedo está apoyado, ningún momento actual alcanza el plazo Infinity.
     function pauseOnTouch() {
@@ -147,6 +149,23 @@ export default function ProjectMarquee({
         [emblaRef]
     );
 
+    function scrollMobileProject(direction: -1 | 1) {
+        const marquee = marqueeRef.current;
+        const card = marquee?.querySelector("li");
+
+        if (!marquee || !card) return;
+
+        const list = card.parentElement;
+        const gap = list ? parseFloat(getComputedStyle(list).columnGap) || 0 : 0;
+
+        pauseUntilRef.current = Date.now() + 3000;
+
+        marquee.scrollBy({
+            left: direction * (card.getBoundingClientRect().width + gap),
+            behavior: "instant",
+        });
+    }
+
     function toggleAutoScroll() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             return;
@@ -206,62 +225,49 @@ export default function ProjectMarquee({
                                 key={project.id}
                                 className="w-72 shrink-0"
                             >
-                                <article className="style-section flex h-full flex-col rounded-xl">
-                                    <div className="mb-4 overflow-hidden rounded-lg border border-outline">
+                                <article className="flex h-full flex-col rounded-xl border border-outline bg-surface p-3">
+                                    <div className="mb-3 aspect-[600/233] overflow-hidden rounded-lg border border-outline">
                                         <Image
                                             src={project.image}
                                             alt={t("projectCard.previewAlt", { title })}
                                             width={project.imageWidth}
                                             height={project.imageHeight}
                                             sizes="246px"
-                                            className="block h-auto w-full"
+                                            className="block h-full w-full object-cover"
                                         />
                                     </div>
-                                    <time
-                                        dateTime={project.date}
-                                        className="mb-2 text-xs lg:text-sm font-medium text-gold-light"
-                                    >
-                                        {project.date.split("-").reverse().join("/")}
-                                    </time>
+
 
                                     <h3 className="font-heading text-xl font-semibold">
                                         {title}
                                     </h3>
 
-                                    <p className="mt-3 flex-1 text-sm lg:text-lg leading-relaxed text-muted">
+                                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
                                         {t(`projects.${project.id}.description`, {
                                             defaultValue: project.description,
                                         })}
                                     </p>
-                                    <ul className="mt-3 flex flex-wrap gap-2">
-                                        {project.technologies.map((technology) => (
-                                            <li
-                                                key={technology}
-                                                className="rounded border border-gold/20 bg-outline px-2 py-1 text-xs lg:text-sm font-medium text-gold-light"
-                                            >
-                                                {technology}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <div className="mt-5 flex items-center justify-center gap-2 sm:gap-3">
+
+                                    <div className="mt-4 flex flex-wrap items-center gap-2">
                                         <a
                                             href={project.demoUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="action-button action-primary"
-                                            aria-label={t("projectCard.demoLabel", { title })}
+                                            className="action-button action-primary px-3 text-sm lg:text-sm"
+                                            aria-label={t("projectCard.viewPageLabel", { title })}
                                         >
-                                            {t("projectCard.viewProject")}
+                                            {t("projectCard.viewPage")}
                                             <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
                                         </a>
                                         <a
                                             href={project.repoUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="action-button action-social"
+                                            className="action-button border-muted bg-background px-3 text-sm text-foreground hover:border-gold hover:text-gold-light lg:text-sm"
                                             aria-label={t("projectCard.repositoryLabel", { title })}
                                         >
                                             <FaGithub size={22} aria-hidden="true" />
+                                            <span>GitHub</span>
                                         </a>
                                     </div>
                                 </article>
@@ -272,17 +278,23 @@ export default function ProjectMarquee({
             </div>
 
             {/* SUBSECTION - Controles del carrusel */}
-            <div className="mt-4 hidden gap-3 md:flex">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
                 <button
                     type="button"
                     aria-label={t("projectMarquee.previous")}
                     onClick={() => {
+                        if (window.matchMedia("(width < 48rem)").matches) {
+                            scrollMobileProject(-1);
+                            return;
+                        }
                         const autoScroll = emblaApi?.plugins()?.autoScroll;
 
-                        manuallyPausedRef.current = false;
                         autoScroll?.stop();
                         emblaApi?.scrollPrev();
-                        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                        if (
+                            !manuallyPausedRef.current &&
+                            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        ) {
                             autoScroll?.play(3000);
                         }
                     }}
@@ -295,12 +307,18 @@ export default function ProjectMarquee({
                     type="button"
                     aria-label={t("projectMarquee.next")}
                     onClick={() => {
+                        if (window.matchMedia("(width < 48rem)").matches) {
+                            scrollMobileProject(1);
+                            return;
+                        }
                         const autoScroll = emblaApi?.plugins()?.autoScroll;
 
-                        manuallyPausedRef.current = false;
                         autoScroll?.stop();
                         emblaApi?.scrollNext();
-                        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                        if (
+                            !manuallyPausedRef.current &&
+                            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        ) {
                             autoScroll?.play(3000);
                         }
                     }}
@@ -312,7 +330,7 @@ export default function ProjectMarquee({
                 <button
                     type="button"
                     onClick={toggleAutoScroll}
-                    className="action-button action-secondary ml-auto"
+                    className="action-button action-secondary ml-auto hidden cursor-pointer md:inline-flex motion-reduce:hidden"
                     aria-label={
                         isPlaying
                             ? t("projectMarquee.pauseLabel")
@@ -320,6 +338,20 @@ export default function ProjectMarquee({
                     }
                 >
                     {isPlaying ? t("projectMarquee.pause") : t("projectMarquee.resume")}
+                </button>
+                <button
+                    type="button"
+                    onClick={() => setMobilePaused((paused) => !paused)}
+                    className="action-button action-secondary ml-auto cursor-pointer md:hidden motion-reduce:hidden"
+                    aria-label={
+                        mobilePaused
+                            ? t("projectMarquee.resumeLabel")
+                            : t("projectMarquee.pauseLabel")
+                    }
+                >
+                    {mobilePaused
+                        ? t("projectMarquee.resume")
+                        : t("projectMarquee.pause")}
                 </button>
             </div>
         </div>

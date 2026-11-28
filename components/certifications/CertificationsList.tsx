@@ -27,7 +27,7 @@ export default function CertificationsList() {
     return (
         <div>
             {/* SUBSECTION - Certificaciones de Coderhouse visibles inicialmente */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {initialCertifications.map((certification, index) => (
                     <div
                         key={certification.id}
@@ -48,7 +48,7 @@ export default function CertificationsList() {
             >
                 <div className="min-h-0 overflow-hidden">
                     <div className="pt-3">
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             {remainingCertifications.map((certification, index) => (
                                 <div
                                     key={certification.id}
@@ -64,11 +64,11 @@ export default function CertificationsList() {
                                 {t("about.education.complementaryTitle")}
                             </h3>
 
-                            <p className="mb-4 text-sm lg:text-lg text-muted">
+                            <p className="mb-4 text-sm leading-relaxed text-muted">
                                 {t("about.education.complementaryDescription")}
                             </p>
 
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {complementaryCertifications.map((certificationComplementary) => (
                                     <CertificationCard
                                         key={certificationComplementary.id}
@@ -90,7 +90,7 @@ export default function CertificationsList() {
             >
                 {isExpanded
                     ? t("about.education.showLess")
-                    : t("about.education.showMore")}
+                    : t("about.education.showMore", { count: certifications.length })}
 
                 {isExpanded
                     ? <ChevronUp aria-hidden="true" size={18} />

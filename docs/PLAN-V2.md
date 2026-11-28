@@ -72,7 +72,44 @@ Integrar una funcionalidad a `develop-v2` no significa publicarla. Los push a `m
 - [ ] Conservar Formspree y comprobar que continúa enviando mensajes.
 - [ ] Revisar e integrar la rama a `develop-v2` con autorización.
 
-### Punto de continuidad — 2026-11-28
+### Punto de continuidad — 2026-11-28: traslado a otra PC
+
+Últimos cambios de ProjectMarquee ya escritos y revisados en fuentes: pausa móvil mientras hay foco dentro de las tarjetas; flechas de escritorio conservan pausa manual y no reanudan con movimiento reducido. No están verificados en interacción. Antes del traslado pasaron npm.cmd run lint -- --quiet (omite advertencias), npx.cmd tsc --noEmit --incremental false y npm.cmd run build, con ocho rutas de idioma, después de estos últimos ajustes. Repetir controles pertinentes cuando se modifique código.
+
+Retomar en este orden:
+
+1. Confirmar pruebas de pausa manual con ambas flechas y navegación por teclado/foco en móvil.
+2. Comprobar movimiento reducido y flechas de escritorio; usar salto instantáneo si corresponde.
+3. Ajustar sizes de FeaturedProjectCard al ancho real, conservando imágenes de dimensiones uniformes.
+4. Completar recorrido infinito móvil: actualmente se detiene al final.
+5. Diagnosticar hidratación lang es/en y clases de fuentes; probar incógnito, carga directa y selector.
+6. Repetir controles pertinentes tras los cambios y actualizar seguimiento con autorización.
+
+Modo de trabajo: Impeccable con preview previa y aprobación; el propietario escribe código mediante guía en español por archivo/línea actual/reemplazo/motivo, pocos cambios por paso y revisión tras «listo». Leer skill, PRODUCT.md y continuidad de AGENTS.md. Mantener el modelo D ajustado y el estilo compartido de Inicio/Sobre mí, sin inventar textos. Referencias versionadas: docs/design/proyectos-modelo-d-aprobado.png y docs/design/sobre-mi-a1-aprobado.png. Critique con evaluaciones independientes y limitaciones explícitas del navegador. Proyectos no está cerrado, Contacto queda después.
+
+El propietario autorizó commit y push de este avance en feature/rediseno para continuar desde otra computadora; no merge, main, tags ni publicación. Consultar Git para conocer el resultado del push. La autorización no se extiende a futuras operaciones.
+
+### Registro anterior — 2026-11-28: Proyectos en revisión
+
+El propietario implementó el modelo D ajustado de Proyectos con guía: destacados alternados en escritorio e imagen primero en móvil, proporción uniforme 600/233, año bajo el título, etiquetas discretas y GitHub con texto. Secundarios con imagen, título, descripción y botones Ver página/GitHub traducidos; controles móviles de flechas y pausa, cursor de mano y ocultación de pausa con movimiento reducido. Se conserva el catálogo único de tres destacados y nueve secundarios cronológicos. La variante compacta de Inicio se conserva. Referencia local y detalle en el registro más reciente de AGENTS.md.
+
+Lint pasó con 0 errores y 93 advertencias en scripts de Impeccable; TypeScript y build pasaron con ocho rutas. Critique con dos evaluaciones independientes, detector estático sin hallazgos en los tres TSX, puntuación provisional de fuentes 20/28. Capturas ES/EN escritorio/móvil y detector URL fallaron por conexión Chromium/CDP cerrada (10054); servidor HTTP 200. No se comprobó interacción ni aspecto actual mediante navegador automatizado. La confirmación manual general del propietario no acredita pruebas específicas de accesibilidad.
+
+**Antes de cerrar Proyectos:** detener el avance móvil durante foco de teclado dentro de las tarjetas (P1); conservar pausa manual de escritorio tras usar flechas (P2); comprobar navegación de Embla con movimiento reducido, sizes de imágenes y continuidad infinita móvil (actualmente se detiene al final). Revisar responsive, teclado, foco y ambos idiomas tras los ajustes. Pendiente diagnóstico de hidratación lang es/en y fuentes distintas mostrado por el propietario; no se confirmó causa ni resultado de prueba en incógnito. Espacios finales en líneas vacías de Proyectos y Sobre mí pendientes de limpieza por el propietario.
+
+Próximo paso: corregir estos puntos guiando al propietario por líneas, repetir los controles pertinentes y después pasar a Contacto. Registro autorizado; no hacer commit, push, merge ni publicación sin nueva autorización.
+
+### Registro anterior — 2026-11-28: Sobre mí
+
+Sobre mí está implementado según A1 con encabezado ajustado: perfil abierto, retrato con nombre/rol a la derecha en escritorio y primero en móvil, datos en franja completa, tecnologías compactas, certificados en dos columnas y enlaces secundarios, competencias con descripciones y cierre consistente con Inicio. El control de certificados muestra la cantidad real en ambos idiomas. Ver CV reutiliza el estilo social de LinkedIn/GitHub.
+
+Se revisaron fuentes con dos asistentes independientes, detector sobre cuatro TSX sin hallazgos y capturas de Sobre mí ES/EN en 1440×900 y 390×844. El propietario confirmó de forma general haber revisado las pruebas manuales propuestas; no se realizó auditoría exhaustiva ni automatización de interacciones. Lint: 0 errores y 93 advertencias de Impeccable; TypeScript y build correctos con ocho rutas. En Inicio el propietario confirmó específicamente teclado, pausa y movimiento reducido; Proyectos ES se revisó en capturas de escritorio/móvil, inglés pendiente de confirmación específica.
+
+Pendientes de diagnóstico: recarga continua en desarrollo (prueba en incógnito/logs sin resultado confirmado) y aviso de imágenes lazy aun teniendo dimensiones y proporción; grabación local con CLS=0, sin causa de aviso demostrada. Mantener las revisiones finales de V2. No reabrir estilos aprobados solo para silenciar avisos.
+
+**Próximo paso: Proyectos con Impeccable, preview antes del código**, conservando tres destacados, nueve secundarios y orden cronológico desde el catálogo único. Después Contacto. Mantener español/inglés y enseñanza paso a paso. Cambios todavía sin commit; no hacer commit, push, merge ni publicación sin nueva autorización. Detalle y referencia A1 local en el registro más reciente de `AGENTS.md`.
+
+### Registro anterior — 2026-11-28: Inicio
 
 Inicio recibió tarjetas compactas sin año ni tecnologías, líneas doradas bajo los títulos, cierre de contacto simplificado y marquesina horizontal con iconos de 28 px y altura `py-5`. El propietario eligió mantener el botón de pausa debajo. La versión completa de las tarjetas conserva año y tecnologías según el código.
 
