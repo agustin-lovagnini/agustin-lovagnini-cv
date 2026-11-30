@@ -59,14 +59,15 @@ export default function CertificationsList() {
                             ))}
                         </div>
 
-                        <div className="mt-6">
-                            <h3 className="mb-2 font-heading text-lg font-semibold text-gold-light">
-                                {t("about.education.complementaryTitle")}
-                            </h3>
-
-                            <p className="mb-4 text-sm leading-relaxed text-muted">
-                                {t("about.education.complementaryDescription")}
-                            </p>
+                        <div className="mt-10">
+                            <div className="mb-5 w-full rounded-r-lg border-l-2 border-gold bg-surface px-4 py-3">
+                                <h3 className="font-heading text-lg font-semibold text-gold-light">
+                                    {t("about.education.complementaryTitle")}
+                                </h3>
+                                <p className="mt-1 text-sm leading-relaxed text-muted">
+                                    {t("about.education.complementaryDescription")}
+                                </p>
+                            </div>
 
                             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {complementaryCertifications.map((certificationComplementary) => (

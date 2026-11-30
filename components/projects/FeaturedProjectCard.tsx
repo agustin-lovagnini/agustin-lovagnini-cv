@@ -28,9 +28,9 @@ export default function FeaturedProjectCard({
 
     return (
         <article
-            className={`grid grid-cols-1 rounded-xl ${compact
-                ? "grid-rows-[auto_1fr] overflow-hidden border border-outline bg-surface"
-                : "group items-center gap-6 border-b border-outline pb-8 last:border-b-0 last:pb-0 lg:grid-cols-2 lg:gap-10"
+            className={`grid grid-cols-1 rounded-xl border border-gold/30 bg-outline ${compact
+                ? "grid-rows-[auto_1fr] overflow-hidden"
+                : "group items-center gap-6 p-4 md:p-6 lg:grid-cols-2 lg:gap-10"
                 }`}
         >
             <div

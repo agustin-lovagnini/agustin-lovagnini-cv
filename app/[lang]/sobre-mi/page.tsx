@@ -249,7 +249,7 @@ export default async function AboutPage({
                 aria-labelledby="formacion-y-certificaciones"
                 className="mx-auto w-full max-w-360"
             >
-                <header className="mb-6">
+                <header className="mb-10">
                     <h2
                         id="formacion-y-certificaciones"
                         className="font-heading text-2xl font-bold tracking-tight after:mt-2 after:block after:h-0.5 after:w-12 after:bg-gold md:text-3xl"
@@ -261,13 +261,15 @@ export default async function AboutPage({
                     </p>
                 </header>
                 {/* SUBSECTION - Certificaciones académicas de Coderhouse */}
-                <div className="mb-6">
-                    <h3 className="mb-2 font-heading text-lg font-semibold text-gold-light">{translation.t("about.education.academicTitle")}</h3>
-                    <p className="mb-4 text-sm leading-relaxed text-muted">
+                <div className="mb-5 w-full rounded-r-lg border-l-2 border-gold bg-surface px-4 py-3">
+                    <h3 className="font-heading text-lg font-semibold text-gold-light">
+                        {translation.t("about.education.academicTitle")}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">
                         {translation.t("about.education.academicDescription")}
                     </p>
-                    <CertificationsList />
                 </div>
+                <CertificationsList />
             </section>
 
             {/* SECTION - Competencias profesionales */}
@@ -317,7 +319,7 @@ export default async function AboutPage({
             >
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div className="flex min-w-0 flex-col gap-2">
-                    
+
                         <h2
                             id="llamado-accion"
                             className="font-heading text-2xl font-bold leading-tight tracking-tight md:text-3xl"
