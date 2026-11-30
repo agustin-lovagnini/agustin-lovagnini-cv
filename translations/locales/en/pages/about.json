@@ -1,7 +1,6 @@
 {
   "about": {
     "heading": "About <highlight>Me</highlight>",
-    "scrollPrompt": "Scroll to explore",
     "profile": {
       "title": "Professional Profile",
       "description": "I'm a <role>Full Stack</role> web developer with a particular interest in <strong>frontend development, design, and user experience</strong>. I work with technologies such as React, Next.js, Node.js, and Express, combining modern interfaces with REST APIs, authentication, and databases. My goal is to develop complete, functional, and scalable web applications that combine design, technology, and good development practices.",
@@ -15,15 +14,10 @@
       "workModeValue": "Remote · Hybrid · On-site"
     },
     "personalCard": {
-      "portraitAlt": "Portrait of Agustín Lovagnini",
-      "description": "I'm curious, committed, and eager to learn. I enjoy creating solutions and taking on new challenges.",
-      "commitment": "Commitment",
-      "certifications": "Certifications"
+      "portraitAlt": "Portrait of Agustín Lovagnini"
     },
     "approach": {
-      "title": "My development approach:",
-      "description": "I prioritize clean code, accessibility, and good development practices to build maintainable and scalable applications.",
-      "values": "Clean code · Accessibility · Continuous learning"
+      "values": "Clean code, accessibility, and good development practices to build maintainable and scalable applications, with continuous learning."
     },
     "technologies": {
       "title": "Core Technologies",
@@ -52,7 +46,6 @@
     "education": {
       "title": "Education and Certifications",
       "description": "Academic and professional learning in software development.",
-      "badge": "Recognized institutions",
       "academicTitle": "Academic Certifications",
       "academicDescription": "Coderhouse · Completed courses and career program.",
       "complementaryTitle": "Additional Certifications",
@@ -61,7 +54,6 @@
       "showLess": "Show less"
     },
     "contactInvitation": {
-      "eyebrow": "The next step",
       "title": "Shall we work together?",
       "description": "I'm open to new opportunities and projects where I can contribute and continue growing professionally.",
       "button": "Start a Conversation"

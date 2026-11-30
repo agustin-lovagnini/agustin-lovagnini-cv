@@ -4,7 +4,6 @@
 @import "../components/layout/Header/header.css";
 @import "../components/layout/Footer/footer.css";
 @import "../components/projects/ProjectMarquee/project-marquee.css";
-@import "../components/ui/ScrollPrompt/scroll-prompt.css";
 
 /* NOTE - Las utilidades hover: se activan solo en escritorio con mouse o trackpad. */
 @custom-variant hover {
@@ -32,8 +31,6 @@
   --color-muted: #B5B5B5;
   --color-subtle: #858585;
 
-  /* NOTE - Estas variables exponen las animaciones como clases de Tailwind. */
-  --animate-scroll-down: scroll-down 1.8s ease-in-out infinite;
 }
 
 /* SUBSECTION - Estilos base del documento */

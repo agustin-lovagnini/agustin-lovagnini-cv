@@ -1,7 +1,6 @@
 {
   "about": {
     "heading": "Sobre <highlight>Mí</highlight>",
-    "scrollPrompt": "Deslizá para explorar",
     "profile": {
       "title": "Perfil profesional",
       "description": "Soy desarrollador web <role>Full Stack</role>, con especial interés en el <strong>Frontend, el diseño y la experiencia de usuario</strong>. Trabajo con tecnologías como React, Next.js, Node.js y Express, integrando interfaces modernas con APIs REST, autenticación y bases de datos. Mi objetivo es desarrollar aplicaciones web completas, funcionales y escalables, combinando diseño, tecnología y buenas prácticas.",
@@ -15,15 +14,10 @@
       "workModeValue": "Remoto · Híbrido · Presencial"
     },
     "personalCard": {
-      "portraitAlt": "Retrato de Agustín Lovagnini",
-      "description": "Me caracterizan la curiosidad, el compromiso y las ganas de aprender. Disfruto crear soluciones y afrontar nuevos desafíos.",
-      "commitment": "Compromiso",
-      "certifications": "Certificaciones"
+      "portraitAlt": "Retrato de Agustín Lovagnini"
     },
     "approach": {
-      "title": "Mi enfoque de desarrollo:",
-      "description": "Priorizo el código limpio, la accesibilidad y las buenas prácticas para desarrollar aplicaciones mantenibles y escalables.",
-      "values": "Código limpio · Accesibilidad · Aprendizaje continuo"
+      "values": "Código limpio, accesibilidad y buenas prácticas para crear aplicaciones mantenibles y escalables, con aprendizaje continuo."
     },
     "technologies": {
       "title": "Tecnologías principales",
@@ -52,7 +46,6 @@
     "education": {
       "title": "Formación y Certificaciones",
       "description": "Trayecto académico y profesional en desarrollo de software.",
-      "badge": "Instituciones reconocidas",
       "academicTitle": "Certificaciones académicas",
       "academicDescription": "Coderhouse · Cursos y carrera aprobados.",
       "complementaryTitle": "Certificaciones complementarias",
@@ -61,7 +54,6 @@
       "showLess": "Ver menos"
     },
     "contactInvitation": {
-      "eyebrow": "El próximo paso",
       "title": "¿Trabajamos juntos?",
       "description": "Estoy abierto a nuevas oportunidades y proyectos donde pueda aportar valor y seguir creciendo profesionalmente.",
       "button": "Iniciar Conversación"

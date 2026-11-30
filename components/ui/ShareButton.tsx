@@ -68,9 +68,9 @@ export default function ShareButton() {
                 type="button"
                 aria-label={t("share.button")}
                 onClick={handleShare}
-                className="flex items-center gap-2 cursor-pointer"
+                className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg text-gold hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-                <Share2 className="size-7 md:size-5" color="#3e9392" />
+                <Share2 aria-hidden="true" className="size-7 md:size-5" />
             </button>
             {/* SUBSECTION - Aviso de resultado */}
             {/* NOTE - El portal evita que el filtro del Header altere la posición del aviso. */}

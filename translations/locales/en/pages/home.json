@@ -1,5 +1,4 @@
 {
-  "badge": "Full Stack Developer · 3+ years of coding",
   "taglineLead": "Every idea has an identity.",
   "taglineEnd": "My job is to bring it to life.",
   "description": "I'm a <strong>Full Stack</strong> web developer specializing in modern, intuitive, and functional digital experiences. I'm passionate about frontend development, design, and technology, and I aim to deliver solutions that combine creativity with good development practices.",
@@ -11,7 +10,6 @@
   "pauseMarquee": "Pause",
   "resumeMarquee": "Resume",
   "featuredProjects": "Featured projects",
-  "contactEyebrow": "Contact",
   "contactTitle": "Let's talk about your next project",
   "contactButton": "Get in touch",
   "metadata": {

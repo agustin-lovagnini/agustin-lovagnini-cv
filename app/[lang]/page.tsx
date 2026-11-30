@@ -88,36 +88,38 @@ export default async function Home({
         aria-labelledby="presentacion-personal"
         className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-x-10 md:gap-y-6"
       >
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           <h1
             id="presentacion-personal"
             className="font-heading text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl"
           >
             Agustín Lovagnini
-            <span className="text-gold-light">.</span>
+            <span className="text-gold">.</span>
           </h1>
 
-          <p className="font-heading text-xl font-semibold text-gold md:text-2xl">
-            Full Stack Developer
-          </p>
+          <div className="flex flex-col gap-1 md:gap-2">
+            <p className="font-heading text-2xl font-semibold text-gold md:text-3xl">
+              Full Stack Developer
+            </p>
 
-          <p className="font-heading text-lg font-medium leading-snug md:text-xl">
-            <span className="text-gold-light">
-              {translation.t("home.taglineLead")}
-            </span>{" "}
-            {translation.t("home.taglineEnd")}
-          </p>
+            <p className="font-heading text-lg font-medium leading-snug md:text-xl">
+              <span className="text-gold-light">
+                {translation.t("home.taglineLead")}
+              </span>{" "}
+              {translation.t("home.taglineEnd")}
+            </p>
 
-          <p className="text-sm lg:text-lg pt-2 leading-relaxed text-muted md:text-base md:pt-0">
-            <Trans
-              i18n={translation}
-              ns="common"
-              i18nKey="home.description"
-              components={{
-                strong: <strong className="font-semibold text-foreground" />,
-              }}
-            />
-          </p>
+            <p className="max-w-[70ch] pt-2 text-base leading-relaxed text-muted md:pt-0 lg:text-lg">
+              <Trans
+                i18n={translation}
+                ns="common"
+                i18nKey="home.description"
+                components={{
+                  strong: <strong className="font-semibold text-foreground" />,
+                }}
+              />
+            </p>
+          </div>
         </div>
 
         {/* ITEM - Retrato de presentación */}

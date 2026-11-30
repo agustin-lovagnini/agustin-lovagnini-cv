@@ -1,5 +1,4 @@
 {
-  "badge": "Contacto directo",
   "heading": "¿Tenés una idea o propuesta?<highlight>Hablemos.</highlight>",
   "description": "¿Tenés una oportunidad laboral, un proyecto o una propuesta de colaboración? Podés escribirme mediante el formulario o contactarme por mis redes profesionales.",
   "form": {
@@ -32,6 +31,11 @@
   "workStyle": {
     "heading": "Mi forma de trabajar",
     "description": "Me gusta comprender cada proyecto, aportar soluciones y trabajar con comunicación clara, organización y compromiso."
+  },
+  "projectsCta": {
+    "title": "Conocé mi trabajo",
+    "description": "Explorá los proyectos que reflejan mis conocimientos y mi evolución como desarrollador.",
+    "button": "Ver proyectos"
   },
   "metadata": {
     "title": "Contacto",

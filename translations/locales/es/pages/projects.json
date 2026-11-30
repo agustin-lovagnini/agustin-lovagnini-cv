@@ -37,16 +37,12 @@
       "description": "Diseño de una tarjeta profesional con información de contacto."
     },
     "page": {
-      "badge": "Portfolio seleccionado",
-      "areas": "/ Frontend y Backend",
       "heading": "Proyectos <highlight>Destacados</highlight>",
       "description": "Explorá mis proyectos de desarrollo web, desde interfaces interactivas hasta aplicaciones Full Stack. Cada uno refleja los desafíos, tecnologías y aprendizajes de mi recorrido.",
-      "scrollPrompt": "Deslizá para explorar",
       "featuredHeading": "Proyectos que representan mi trabajo",
       "evolutionTitle": "Mi evolución como desarrollador",
       "evolutionDescription": "Mis primeros proyectos y la evolución de mis habilidades a lo largo del tiempo."
     },
-    "contactEyebrow": "Tu próximo proyecto empieza acá",
     "contactTitle": "¿Tenés un proyecto en mente o buscás sumar un desarrollador a tu equipo?",
     "contactDescription": "Estoy abierto a oportunidades laborales y colaboraciones en Frontend y Full Stack. Si tenés una propuesta, me encantaría conocerla.",
     "contactButton": "Contactame",

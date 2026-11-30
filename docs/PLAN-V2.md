@@ -72,7 +72,37 @@ Integrar una funcionalidad a `develop-v2` no significa publicarla. Los push a `m
 - [ ] Conservar Formspree y comprobar que continúa enviando mensajes.
 - [ ] Revisar e integrar la rama a `develop-v2` con autorización.
 
-### Punto de continuidad — 2026-11-28: traslado a otra PC
+### Punto de continuidad — 2026-11-30: commit de rediseño, limpieza y lectura
+
+El propietario autorizó finalmente commit y push de este avance en feature/rediseno, sin merge/tags/publicación. Consultar Git para resultado real; no extender autorización a operaciones futuras. Incluye Contacto A con CTA a Proyectos, Embla compartido en todos los tamaños y limpieza de código/traducciones sin uso. Sobre mí simplifica contenido repetido en frase dorada. Compartir tiene target48px y color dorado; pausa manual se restaura tras reInit de Embla (pendiente confirmación manual posterior al fix).
+
+Typeset revisado con dos evaluaciones y detector sin hallazgos. Se aumentaron a16px los textos principales móviles de Inicio y destacados de Proyectos y se limitó lectura de Inicio/Sobre mí a70ch; fuentes/distribución conservadas. Capturas actuales funcionan con permisos ampliados, ES/EN escritorio/móvil inspeccionados durante revisión. ESLint, TypeScript, detector tipo, diff --check y build final correctos, ocho rutas. Los avisos de desarrollo visibles en capturas no fueron diagnosticados aquí. Audit técnico integral sigue pendiente.
+
+README actualizado con rutas ES/EN, funcionalidades y capturas antiguas conservadas. Creada docs/screenshots-v2/ con ocho capturas reales PNG copiadas de .impeccable/review/ y comparaciones anteriores/V2 en README. Se explicó que no son los nuevos WebP del propietario (no localizados), ni maquetas generadas. Pendiente aclarar alcance de eliminación de imágenes de Impeccable antes de borrarlas. No volver a proponer pulidos de Contacto rechazados (placeholder, privacidad, pestañas).
+
+Próximo paso: verificar commit/push solicitado, confirmar pausa al redimensionar y terminar revisión transversal antes de integración/publicación. Maquetas retiradas con confirmación explícita; README compara ocho capturas anteriores y ocho capturas V2 reales. Consultar AGENTS.md y Git para continuidad real.
+
+### Registro anterior — 2026-11-30: Contacto implementado, revisión transversal siguiente
+
+Contacto opción A implementado por el propietario: formulario izquierda y tarjetas de disponibilidad/canales/forma de trabajar derecha, todo apilado en móvil, encabezado y superficies coherentes con las otras páginas. Formspree, campos, validaciones, honeypot, privacidad y enlaces conservados. Se agregó por pedido expreso CTA a Proyectos al final con textos ES/EN. Maqueta hist?rica retirada a pedido del propietario; capturas reales en docs/screenshots-v2/.
+
+El propietario confirmó vista y pruebas manuales de formulario, teclado, validación de correo/obligatorios, envío/recepción y ambos idiomas. Impeccable con dos evaluaciones independientes: detector estático sin hallazgos y evaluación de fuentes25/32, sin bloqueos P0/P1 demostrados. Detalle menor: ejemplo de correo tu@email.com sin traducir; opcionales: privacidad antes de Enviar y aviso consistente de pestaña nueva en canales. No aplicar automáticamente ni confundir pulidos con incumplimientos demostrados.
+
+Las capturas actuales ES/EN escritorio/móvil fallaron por Chromium/CDP10054, servidor HTTP200; no hubo verificación visual automática/overlay, contraste calculado, lector de pantalla ni prueba de caída de red. Lint --quiet (oculta advertencias), TypeScript y build pasaron tras Contacto/CTA con ocho rutas; diff --check sin hallazgos.
+
+Próximo paso: decidir pulidos de Contacto y completar revisión transversal de V2 antes de cualquier integración/publicación. Backend queda v2.1. Documentación actualizada con autorización, sin nuevo commit/push/merge/publicación. Continuar mentoría por archivo y línea, el propietario programa.
+
+### Registro anterior — 2026-11-30: continuar con Contacto
+
+Proyectos: sizes adaptado a Inicio/Proyectos; Embla y AutoScroll unificados para todos los tamaños con loop:true. Retirada lógica móvil duplicada y CSS de scroll nativo/indicadores. Controles compartidos, pausa manual conservada, reanudación tras arrastrar con espera3000ms y comprobaciones de foco/hover/movimiento reducido; flechas con salto instantáneo cuando se solicita reducir movimiento.
+
+El propietario confirmó las pruebas guiadas de pausa manual, teclado/foco móvil, movimiento reducido, recorrido infinito móvil y reanudación/pausa tras arrastrar. Hidratación no reproducida en el recorrido probado de carga directa en incógnito y cambio ES/EN; no se confirmó causa. No se ejecutó auditoría exhaustiva ni nuevas capturas/critique en este cierre de avance.
+
+Lint con --quiet (oculta advertencias), TypeScript y build pasaron tras los últimos cambios; ocho rutas de idioma. El primer build falló por descarga de Google Fonts y pasó al repetir con acceso de red autorizado. La revisión transversal final de V2 continúa pendiente.
+
+**Retomar Contacto con preview antes del código**, misma identidad y componentes reutilizables donde corresponda. Mantener formulario/campos, privacidad, enlaces, textos reales y Formspree; no implementar backend v2.1. Mentoría por archivo/línea/reemplazo/motivo; el propietario programa y aprueba. Documentación actualizada con autorización; código y registro sin nuevo commit/push, no realizar operaciones Git ni publicar sin autorización concreta. Detalle en el primer registro de AGENTS.md.
+
+### Registro anterior — 2026-11-28: traslado a otra PC
 
 Últimos cambios de ProjectMarquee ya escritos y revisados en fuentes: pausa móvil mientras hay foco dentro de las tarjetas; flechas de escritorio conservan pausa manual y no reanudan con movimiento reducido. No están verificados en interacción. Antes del traslado pasaron npm.cmd run lint -- --quiet (omite advertencias), npx.cmd tsc --noEmit --incremental false y npm.cmd run build, con ocho rutas de idioma, después de estos últimos ajustes. Repetir controles pertinentes cuando se modifique código.
 
@@ -85,7 +115,7 @@ Retomar en este orden:
 5. Diagnosticar hidratación lang es/en y clases de fuentes; probar incógnito, carga directa y selector.
 6. Repetir controles pertinentes tras los cambios y actualizar seguimiento con autorización.
 
-Modo de trabajo: Impeccable con preview previa y aprobación; el propietario escribe código mediante guía en español por archivo/línea actual/reemplazo/motivo, pocos cambios por paso y revisión tras «listo». Leer skill, PRODUCT.md y continuidad de AGENTS.md. Mantener el modelo D ajustado y el estilo compartido de Inicio/Sobre mí, sin inventar textos. Referencias versionadas: docs/design/proyectos-modelo-d-aprobado.png y docs/design/sobre-mi-a1-aprobado.png. Critique con evaluaciones independientes y limitaciones explícitas del navegador. Proyectos no está cerrado, Contacto queda después.
+Modo de trabajo: Impeccable con preview previa y aprobación; el propietario escribe código mediante guía en español por archivo/línea actual/reemplazo/motivo, pocos cambios por paso y revisión tras «listo». Leer skill, PRODUCT.md y continuidad de AGENTS.md. Mantener el modelo D ajustado y el estilo compartido de Inicio/Sobre mí, sin inventar textos. Las maquetas hist?ricas se retiraron el 30 de noviembre; usar las capturas reales de docs/screenshots-v2/. Critique con evaluaciones independientes y limitaciones explícitas del navegador. Proyectos no está cerrado, Contacto queda después.
 
 El propietario autorizó commit y push de este avance en feature/rediseno para continuar desde otra computadora; no merge, main, tags ni publicación. Consultar Git para conocer el resultado del push. La autorización no se extiende a futuras operaciones.
 

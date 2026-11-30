@@ -17,9 +17,10 @@ También representa la evolución de mi [portfolio anterior con HTML, CSS y Sass
 ## Funcionalidades
 
 - Cuatro páginas con navegación compartida y menú móvil.
+- Contenido en español e inglés, con selector de idioma y rutas `/es` y `/en`.
 - Perfil profesional, tecnologías, competencias y certificaciones desplegables.
 - Catálogo de 12 proyectos: tres destacados y nueve prácticas ordenadas cronológicamente.
-- Carrusel de proyectos con controles para avanzar, retroceder, pausar y reanudar en tablet y escritorio, y desplazamiento táctil en móvil.
+- Carrusel infinito de proyectos con controles para avanzar, retroceder, pausar y reanudar en móvil, tablet y escritorio, y arrastre táctil.
 - Formulario de contacto integrado con Formspree y canales de contacto directos.
 - Acceso al CV en PDF desde Inicio para consultarlo en Google Drive.
 - Botón para compartir el portfolio o copiar su enlace, según las funciones del navegador.
@@ -30,16 +31,18 @@ También representa la evolución de mi [portfolio anterior con HTML, CSS y Sass
 
 | Página | Ruta | Contenido |
 | --- | --- | --- |
-| Inicio | `/` | Presentación, stack principal y accesos a proyectos y contacto. |
-| Sobre mí | `/sobre-mi` | Perfil, formación, certificaciones, tecnologías y competencias. |
-| Proyectos | `/proyectos` | Proyectos destacados y recorrido por mis primeras prácticas. |
-| Contacto | `/contacto` | Formulario, disponibilidad y redes profesionales. |
+| Inicio | `/es` · `/en` | Presentación, proyectos destacados, stack principal y accesos a CV y contacto. |
+| Sobre mí | `/es/sobre-mi` · `/en/sobre-mi` | Perfil, formación, certificaciones, tecnologías y competencias. |
+| Proyectos | `/es/proyectos` · `/en/proyectos` | Proyectos destacados y recorrido por mis primeras prácticas. |
+| Contacto | `/es/contacto` · `/en/contacto` | Formulario, disponibilidad, redes profesionales y acceso a Proyectos. |
+
+La entrada `/` elige el idioma según la preferencia guardada o el navegador, con español como respaldo. Las rutas antiguas sin prefijo de las páginas interiores redirigen a español.
 
 ## Capturas de pantalla
 
-Capturas tomadas durante el desarrollo; pueden mostrar una versión anterior a la publicada. Los indicadores de Next.js y las barras del navegador visibles en algunas imágenes pertenecen al entorno de captura.
+Se conserva el diseño anterior para compararlo con el rediseño de V2. Las capturas representan etapas de desarrollo, no garantizan que esa versión esté publicada. Los indicadores de Next.js y las barras del navegador visibles en algunas imágenes pertenecen al entorno de captura.
 
-### Escritorio
+### Diseño anterior · Escritorio
 
 Vista de Inicio. Abrí la imagen para verla en tamaño completo.
 
@@ -62,7 +65,7 @@ Vista de Inicio. Abrí la imagen para verla en tamaño completo.
 
 </details>
 
-### Móvil
+### Diseño anterior · Móvil
 
 | Inicio | Sobre mí |
 | :---: | :---: |
@@ -72,6 +75,36 @@ Vista de Inicio. Abrí la imagen para verla en tamaño completo.
 | :---: | :---: |
 | <img src="docs/screenshots/mobile-proyectos.webp" alt="Página de Proyectos en móvil" width="280"> | <img src="docs/screenshots/mobile-contactos.webp" alt="Página de Contacto en móvil" width="280"> |
 
+### Rediseño V2
+
+La V2 conserva la identidad negra y dorada, simplifica las superficies y la lectura, incorpora ambos idiomas y unifica los controles del carrusel en todos los tamaños.
+
+Capturas reales del rediseño en español, tomadas en escritorio (1440 px) y móvil (390 px). Se guardan en `docs/screenshots-v2/` en PNG; no son maquetas generadas. Abrí cada imagen para verla completa.
+
+<details>
+<summary>Comparar diseño anterior y V2 · Escritorio</summary>
+
+| Página | Diseño anterior | Rediseño V2 |
+| --- | --- | --- |
+| Inicio | [![Inicio anterior en escritorio](docs/screenshots/desktop-home.webp)](docs/screenshots/desktop-home.webp) | [![Inicio V2 en escritorio](docs/screenshots-v2/desktop-home.png)](docs/screenshots-v2/desktop-home.png) |
+| Sobre mí | [![Sobre mí anterior en escritorio](docs/screenshots/desktop-sobre-mi.webp)](docs/screenshots/desktop-sobre-mi.webp) | [![Sobre mí V2 en escritorio](docs/screenshots-v2/desktop-sobre-mi.png)](docs/screenshots-v2/desktop-sobre-mi.png) |
+| Proyectos | [![Proyectos anterior en escritorio](docs/screenshots/desktop-proyectos.webp)](docs/screenshots/desktop-proyectos.webp) | [![Proyectos V2 en escritorio](docs/screenshots-v2/desktop-proyectos.png)](docs/screenshots-v2/desktop-proyectos.png) |
+| Contacto | [![Contacto anterior en escritorio](docs/screenshots/desktop-contacto.webp)](docs/screenshots/desktop-contacto.webp) | [![Contacto V2 en escritorio](docs/screenshots-v2/desktop-contacto.png)](docs/screenshots-v2/desktop-contacto.png) |
+
+</details>
+
+<details>
+<summary>Comparar diseño anterior y V2 · Móvil</summary>
+
+| Página | Diseño anterior | Rediseño V2 |
+| --- | --- | --- |
+| Inicio | <img src="docs/screenshots/mobile-home.webp" alt="Inicio anterior en móvil" width="280"> | <img src="docs/screenshots-v2/mobile-home.png" alt="Inicio V2 en móvil" width="280"> |
+| Sobre mí | <img src="docs/screenshots/mobile-sobre-mi.webp" alt="Sobre mí anterior en móvil" width="280"> | <img src="docs/screenshots-v2/mobile-sobre-mi.png" alt="Sobre mí V2 en móvil" width="280"> |
+| Proyectos | <img src="docs/screenshots/mobile-proyectos.webp" alt="Proyectos anterior en móvil" width="280"> | <img src="docs/screenshots-v2/mobile-proyectos.png" alt="Proyectos V2 en móvil" width="280"> |
+| Contacto | <img src="docs/screenshots/mobile-contactos.webp" alt="Contacto anterior en móvil" width="280"> | <img src="docs/screenshots-v2/mobile-contactos.png" alt="Contacto V2 en móvil" width="280"> |
+
+</details>
+
 ## Tecnologías
 
 | Tecnología | Uso |
@@ -80,7 +113,8 @@ Vista de Inicio. Abrí la imagen para verla en tamaño completo.
 | React | Componentes e interacciones. |
 | TypeScript | Tipado de componentes y catálogos de datos. |
 | Tailwind CSS v4 y CSS | Diseño responsive, estilos compartidos y animaciones. |
-| Embla Carousel | Carrusel interactivo de proyectos y desplazamiento automático en tablet y escritorio. |
+| Embla Carousel | Carrusel infinito de proyectos, arrastre y desplazamiento automático en todos los tamaños. |
+| i18next y react-i18next | Textos y metadatos en español e inglés. |
 | Lucide React y React Icons | Iconografía. |
 | Formspree | Procesamiento del formulario de contacto, sin backend propio. |
 | Git, GitHub y npm | Versionado y gestión de dependencias. |
@@ -138,11 +172,14 @@ components/
 ├── layout/             Header, Footer y navegación móvil
 ├── projects/           Tarjetas y marquesina de proyectos
 ├── certifications/     Tarjetas y listado de certificaciones
+├── providers/          Proveedor de traducciones para componentes cliente
 └── ui/                 Componentes compartidos de interfaz
 data/                   Catálogos de proyectos, tecnologías y certificaciones
 styles/                 Estilos compartidos y animaciones
+translations/           Configuración de idiomas y textos ES/EN
 public/images/          Retratos, logo, portada Open Graph y proyectos
-docs/screenshots/       Capturas utilizadas en este README
+docs/screenshots/       Capturas del diseño anterior
+docs/screenshots-v2/    Capturas reales del rediseño V2
 ```
 
 Los catálogos se mantienen separados de la presentación. Los componentes con CSS propio lo guardan junto a su TSX; las hojas se importan desde `app/globals.css` y conservan clases globales.
@@ -160,7 +197,7 @@ Las mediciones de Lighthouse del **17 de noviembre de 2026**, realizadas sobre e
 | Buenas prácticas | 100 | 100 |
 | SEO | 100 | 100 |
 
-Los resultados corresponden a las cuatro páginas en esas ejecuciones de laboratorio; pueden variar según el dispositivo, la conexión y la versión del sitio. No sustituyen las pruebas manuales de accesibilidad.
+Los resultados corresponden a las cuatro páginas en esas ejecuciones de laboratorio del diseño anterior; no son mediciones del rediseño V2. Pueden variar según el dispositivo, la conexión y la versión del sitio. No sustituyen las pruebas manuales de accesibilidad.
 
 El proyecto continúa evolucionando. Las instrucciones de desarrollo están en [AGENTS.md](AGENTS.md), el seguimiento de la V2 en [PLAN-V2.md](docs/PLAN-V2.md) y los cambios por versión en [CHANGELOG.md](CHANGELOG.md).
 

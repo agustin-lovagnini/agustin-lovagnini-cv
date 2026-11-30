@@ -55,7 +55,7 @@ export default function FeaturedProjectCard({
                 )}
 
                 <p
-                    className={`leading-relaxed text-muted ${compact ? "text-base" : "text-sm md:text-base lg:text-lg"
+                    className={`leading-relaxed text-muted ${compact ? "text-base" : "text-base lg:text-lg"
                         }`}
                 >
                     {description}
@@ -116,7 +116,11 @@ export default function FeaturedProjectCard({
                     alt={translation.t("projectCard.previewAlt", { title })}
                     width={project.imageWidth}
                     height={project.imageHeight}
-                    sizes="(min-width: 1024px) 448px, (min-width: 480px) 448px, 100vw"
+                    sizes={
+                        compact
+                            ? "(min-width: 1536px) 475px, (min-width: 1024px) calc(33.333vw - 37.333px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
+                            : "(min-width: 1440px) 668px, (min-width: 1024px) calc(50vw - 52px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
+                    }
                     className={compact ? "block h-auto w-full" : "block h-full w-full object-cover"}
                 />
             </div>

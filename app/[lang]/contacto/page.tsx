@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { isLocale } from "../../../translations/i18n/resources";
 import { createTranslation } from "../../../translations/i18n/createTranslation";
 import { Trans } from "react-i18next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 // ITEM - Metadatos de Contacto
 export async function generateMetadata({
@@ -71,14 +73,10 @@ export default async function ContactPage({
 
     return (
         <main className="mx-auto flex w-full max-w-360 flex-col gap-8 px-4 pt-8 pb-2 md:px-8 md:py-12">
-            <header className="flex flex-col items-start gap-2 md:gap-6">
+            <header className="flex flex-col items-start gap-5 md:gap-6">
                 <div className="flex flex-col items-start gap-2">
-                    <span className="eyebrow-badge">
-                        <span aria-hidden="true" className="eyebrow-dot" />
-                        {translation.t("contact.badge")}
-                    </span>
 
-                    <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight md:text-6xl lg:text-7xl">
+                    <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight after:mt-3 after:block after:h-0.5 after:w-12 after:bg-gold md:text-5xl">
                         <Trans
                             i18n={translation}
                             ns="common"
@@ -90,7 +88,7 @@ export default async function ContactPage({
                     </h1>
                 </div>
 
-                <p className="max-w-3xl font-heading text-lg text-gold-light opacity-90 leading-snug md:text-xl">
+                <p className="max-w-3xl text-base leading-relaxed text-muted md:text-lg">
                     {translation.t("contact.description")}
                 </p>
             </header>
@@ -98,8 +96,8 @@ export default async function ContactPage({
             {/* SUBSECTION - Contenedor: una columna en móvil y dos en pantallas grandes */}
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[3fr_2fr]">
                 {/* SECTION - Formulario de contacto */}
-                <section className="style-section" aria-labelledby="formulario-contacto">
-                    <h2 id="formulario-contacto" className="mb-1 block w-full border-b border-gold-light pb-1 font-heading text-xl font-semibold tracking-tight text-gold-light md:text-2xl">{translation.t("contact.form.title")}</h2>
+                <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="formulario-contacto">
+                    <h2 id="formulario-contacto" className="font-heading text-xl font-bold tracking-tight md:text-2xl">{translation.t("contact.form.title")}</h2>
                     <form action="https://formspree.io/f/mnppeqkb"
                         method="POST" className="mt-5 flex flex-col gap-5">
                         <input
@@ -172,7 +170,7 @@ export default async function ContactPage({
                         <button type="submit" className="action-button action-primary cursor-pointer">
                             {translation.t("contact.form.submit")}
                         </button>
-                        <p className="text-sm lg:text-lg leading-relaxed text-muted text-center">
+                        <p className="border-t border-outline pt-4 text-left text-sm leading-relaxed text-muted">
                             <Trans
                                 i18n={translation}
                                 ns="common"
@@ -209,28 +207,28 @@ export default async function ContactPage({
                 {/* SUBSECTION - Columna de tarjetas apiladas con separación */}
                 <div className="flex flex-col gap-4">
                     {/* SECTION - Disponibilidad actual */}
-                    <section className="style-section" aria-labelledby="disponibilidad-actual">
+                    <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="disponibilidad-actual">
                         <h2
                             id="disponibilidad-actual"
-                            className="text-xs lg:text-sm font-semibold uppercase tracking-wide text-gold-light"
+                            className="sr-only"
                         >
                             {translation.t("contact.availability.heading")}
                         </h2>
 
-                        <p className="mt-4 font-heading text-xl font-semibold">
+                        <p className="font-heading text-xl font-bold tracking-tight after:mt-3 after:block after:h-0.5 after:w-12 after:bg-gold md:text-2xl">
                             {translation.t("contact.availability.title")}
                         </p>
 
-                        <p className="mt-2 text-sm lg:text-lg leading-relaxed text-muted">
+                        <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">
                             {translation.t("contact.availability.description")}
                         </p>
                     </section>
 
                     {/* SECTION - Canales de contacto */}
-                    <section className="style-section" aria-labelledby="canales-de-contacto">
+                    <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="canales-de-contacto">
                         <h2
                             id="canales-de-contacto"
-                            className="text-xs lg:text-sm font-semibold uppercase tracking-wide text-gold-light"
+                            className="font-heading text-xl font-bold tracking-tight after:mt-3 after:block after:h-0.5 after:w-12 after:bg-gold md:text-2xl"
                         >
                             {translation.t("contact.channels.heading")}
                         </h2>
@@ -238,7 +236,7 @@ export default async function ContactPage({
                         <div className="mt-4 flex flex-col gap-3">
                             <a
                                 href="mailto:agustin.lovagnini.a@gmail.com"
-                                className="flex items-center gap-3 rounded-lg border border-outline bg-background p-4 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                                className="flex min-h-12 min-w-0 items-center gap-3 rounded-md py-2 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                             >
                                 <FaEnvelope
                                     size={22}
@@ -249,7 +247,7 @@ export default async function ContactPage({
                                     <span className="block text-xs lg:text-sm text-gold-light">
                                         {translation.t("contact.channels.email")}
                                     </span>
-                                    <span className="block break-words text-sm lg:text-base">
+                                    <span className="block break-words text-sm">
                                         agustin.lovagnini.a@gmail.com
                                     </span>
                                 </span>
@@ -259,7 +257,7 @@ export default async function ContactPage({
                                 href="https://www.linkedin.com/in/agustinlovagnini"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 rounded-lg border border-outline bg-background p-4 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                                className="flex min-h-12 min-w-0 items-center gap-3 rounded-md py-2 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                             >
                                 <FaLinkedin
                                     size={22}
@@ -267,7 +265,7 @@ export default async function ContactPage({
                                     className="shrink-0 text-gold-light"
                                 />
                                 <span>
-                                    <span className="block text-xs lg:text-sm text-gold-light">
+                                    <span className="block text-xs text-muted">
                                         {translation.t("contact.channels.linkedin")}
                                     </span>
                                     <span className="block text-sm lg:text-base">
@@ -280,7 +278,7 @@ export default async function ContactPage({
                                 href="https://github.com/agustin-lovagnini"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-3 rounded-lg border border-outline bg-background p-4 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                                className="flex min-h-12 min-w-0 items-center gap-3 rounded-md py-2 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                             >
                                 <FaGithub
                                     size={22}
@@ -300,20 +298,49 @@ export default async function ContactPage({
                     </section>
 
                     {/* SECTION - Forma de trabajar */}
-                    <section className="style-section" aria-labelledby="garantia-del-contrato">
+                    <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="garantia-del-contrato">
                         <h2
                             id="garantia-del-contrato"
-                            className="text-xs lg:text-sm font-semibold uppercase tracking-wide text-gold-light"
+                            className="font-heading text-xl font-bold tracking-tight after:mt-3 after:block after:h-0.5 after:w-12 after:bg-gold md:text-2xl"
                         >
                             {translation.t("contact.workStyle.heading")}
                         </h2>
 
-                        <p className="mt-4 text-sm lg:text-lg leading-relaxed text-muted">
+                        <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">
                             {translation.t("contact.workStyle.description")}
                         </p>
                     </section>
                 </div>
             </div>
+
+            {/* SECTION - Invitación a conocer los proyectos */}
+            <section
+                aria-labelledby="contacto-proyectos"
+                className="w-full rounded-xl border border-outline bg-surface p-5 md:p-6"
+            >
+                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <div className="min-w-0">
+                        <h2
+                            id="contacto-proyectos"
+                            className="font-heading text-2xl font-bold tracking-tight md:text-3xl"
+                        >
+                            {translation.t("contact.projectsCta.title")}
+                        </h2>
+
+                        <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
+                            {translation.t("contact.projectsCta.description")}
+                        </p>
+                    </div>
+
+                    <Link
+                        href={`/${lang}/proyectos`}
+                        className="action-button action-primary w-full shrink-0 md:w-auto"
+                    >
+                        {translation.t("contact.projectsCta.button")}
+                        <ArrowUpRight size={16} aria-hidden="true" className="shrink-0" />
+                    </Link>
+                </div>
+            </section>
         </main>
     );
 }

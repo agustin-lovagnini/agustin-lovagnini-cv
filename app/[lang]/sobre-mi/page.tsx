@@ -109,7 +109,7 @@ export default async function AboutPage({
                                 {translation.t("about.profile.title")}
                             </h2>
 
-                            <p className="text-base leading-relaxed text-muted lg:text-lg">
+                            <p className="max-w-[70ch] text-base leading-relaxed text-muted lg:text-lg">
                                 <Trans
                                     i18n={translation}
                                     ns="common"
@@ -123,28 +123,18 @@ export default async function AboutPage({
 
                         </div>
 
-                        <p className="text-base leading-relaxed text-muted lg:text-lg">
-                            {translation.t("about.personalCard.description")}
-                        </p>
-
                         <blockquote className="rounded-xl border border-outline bg-surface px-4 py-3 text-base italic leading-relaxed text-muted lg:text-lg">
                             &ldquo;{translation.t("about.profile.quote")}&rdquo;
                         </blockquote>
 
-                        <p className="leading-relaxed tracking-wide lg:text-lg">
+                        <p className="max-w-[70ch] leading-relaxed tracking-wide lg:text-lg">
                             {translation.t("about.profile.locationDescription")}
                         </p>
 
                         {/* SUBSECTION - Enfoque de desarrollo */}
-                        <div className="flex flex-col gap-3">
-                            <div>
-                                <h3 className="font-bold text-lg">{translation.t("about.approach.title")}</h3>
-                            </div>
-
-                            <p className="text-muted text-sm lg:text-lg">{translation.t("about.approach.description")}</p>
-
-                            <p className="text-gold text-sm lg:text-lg font-medium mt-3">{translation.t("about.approach.values")}</p>
-                        </div>
+                        <p className="text-gold text-sm lg:text-lg font-medium mt-3">
+                            {translation.t("about.approach.values")}
+                        </p>
                     </div>
 
                 </div>

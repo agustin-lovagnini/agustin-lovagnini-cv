@@ -18,87 +18,18 @@ export default function ProjectMarquee({
 }: ProjectMarqueeProps) {
     const marqueeRef = useRef<HTMLDivElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
-    const [mobilePaused, setMobilePaused] = useState(false);
-
-    // NOTE - Guarda hasta cuándo se pausa el avance sin provocar un renderizado al cambiar el plazo.
-    const pauseUntilRef = useRef(0);
 
     const { t } = useTranslation("common");
 
     // NOTE - Evita que salir con el mouse anule la pausa manual.
     const manuallyPausedRef = useRef(false);
 
-    const [scrollEdges, setScrollEdges] = useState({
-        atStart: true,
-        atEnd: false,
-    });
 
-    // NOTE - El temporizador mueve el scroll solo en móvil y si no se solicita reducir el movimiento.
-    useEffect(() => {
-        const marquee = marqueeRef.current;
-
-        if (!marquee) return;
-
-        const mobile = window.matchMedia("(width < 48rem)");
-
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
-
-        const intervalId = window.setInterval(() => {
-            if (!mobile.matches || reducedMotion.matches || mobilePaused) return;
-            if (Date.now() < pauseUntilRef.current) return;
-            if (marquee.matches(":focus-within")) return;
-
-            // NOTE - El ancho total menos el visible indica cuánto puede desplazarse la fila hasta el final.
-            const maximumScroll = marquee.scrollWidth - marquee.clientWidth;
-
-            if (marquee.scrollLeft < maximumScroll) {
-                marquee.scrollLeft += 1;
-            }
-        }, 30);
-
-        // NOTE - React cancela este temporizador al limpiar el efecto, por ejemplo al retirar el componente.
-        return () => window.clearInterval(intervalId);
-    }, [mobilePaused]);
-
-    // NOTE - Mientras el dedo está apoyado, ningún momento actual alcanza el plazo Infinity.
-    function pauseOnTouch() {
-        pauseUntilRef.current = Infinity;
-    }
-
-    // NOTE - Al terminar o cancelarse el gesto, espera tres segundos antes de permitir el avance automático.
-    function resumeAfterTouch() {
-        pauseUntilRef.current = Date.now() + 3000;
-    }
-
-    // NOTE - Cada desplazamiento actualiza los extremos con un píxel de tolerancia para posiciones decimales.
-    function updateScrollEdges() {
-        const marquee = marqueeRef.current;
-
-        if (!marquee) return;
-
-        const maximumScroll = marquee.scrollWidth - marquee.clientWidth;
-
-        setScrollEdges({
-            atStart: marquee.scrollLeft <= 1,
-            atEnd:
-                maximumScroll > 1 &&
-                marquee.scrollLeft >= maximumScroll - 1,
-        });
-    }
-
-    // SUBSECTION - Carrusel para tablets y escritorio
+    // SUBSECTION - Carrusel compartido para móvil, tablet y escritorio
     const [emblaRef, emblaApi] = useEmblaCarousel(
         {
-            active: false,
             loop: true,
             align: "start",
-            breakpoints: {
-                "(min-width: 768px)": {
-                    active: true,
-                },
-            },
         },
         [
             AutoScroll({
@@ -127,20 +58,58 @@ export default function ProjectMarquee({
             });
         }
 
+        // NOTE - Embla reinicia el complemento al cambiar de tamaño; conserva la pausa elegida.
+        function restorePauseAfterReInit() {
+            if (manuallyPausedRef.current) {
+                emblaApi?.plugins()?.autoScroll?.stop();
+            }
+            updatePlayingState();
+        }
+
         updatePlayingState();
 
         emblaApi.on("autoScroll:play", updatePlayingState);
         emblaApi.on("autoScroll:stop", updatePlayingState);
-        emblaApi.on("reInit", updatePlayingState);
+        emblaApi.on("reInit", restorePauseAfterReInit);
 
         return () => {
             emblaApi.off("autoScroll:play", updatePlayingState);
             emblaApi.off("autoScroll:stop", updatePlayingState);
-            emblaApi.off("reInit", updatePlayingState);
+            emblaApi.off("reInit", restorePauseAfterReInit);
         };
     }, [emblaApi]);
 
-    // NOTE - Conecta el mismo contenedor con la lógica móvil y con Embla.
+    // NOTE - Reanuda después de arrastrar, respetando pausa, foco y movimiento reducido.
+    useEffect(() => {
+        if (!emblaApi) return;
+
+        function resumeAfterDrag() {
+            if (manuallyPausedRef.current) return;
+
+            if (
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) return;
+
+            const marquee = marqueeRef.current;
+
+            if (marquee?.matches(":focus-within")) return;
+
+            if (
+                window.matchMedia("(hover: hover)").matches &&
+                marquee?.matches(":hover")
+            ) return;
+
+            emblaApi?.plugins()?.autoScroll?.play(3000);
+        }
+
+        emblaApi.on("pointerUp", resumeAfterDrag);
+
+        return () => {
+            emblaApi.off("pointerUp", resumeAfterDrag);
+        };
+    }, [emblaApi]);
+
+    // NOTE - Conserva la referencia al contenedor y lo conecta con Embla.
     const setMarqueeRef = useCallback(
         (node: HTMLDivElement | null) => {
             marqueeRef.current = node;
@@ -148,23 +117,6 @@ export default function ProjectMarquee({
         },
         [emblaRef]
     );
-
-    function scrollMobileProject(direction: -1 | 1) {
-        const marquee = marqueeRef.current;
-        const card = marquee?.querySelector("li");
-
-        if (!marquee || !card) return;
-
-        const list = card.parentElement;
-        const gap = list ? parseFloat(getComputedStyle(list).columnGap) || 0 : 0;
-
-        pauseUntilRef.current = Date.now() + 3000;
-
-        marquee.scrollBy({
-            left: direction * (card.getBoundingClientRect().width + gap),
-            behavior: "instant",
-        });
-    }
 
     function toggleAutoScroll() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -188,7 +140,7 @@ export default function ProjectMarquee({
         if (manuallyPausedRef.current) return;
 
         const canAutoScroll = window.matchMedia(
-            "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
+            "(prefers-reduced-motion: no-preference)"
         ).matches;
 
         if (!canAutoScroll) return;
@@ -199,22 +151,15 @@ export default function ProjectMarquee({
     }
 
     return (
-        // NOTE - El marco comunica al CSS qué línea mostrar y queda fuera del contenedor que se desliza.
-        <div
-            className="project-marquee-frame"
-            data-at-start={scrollEdges.atStart}
-            data-at-end={scrollEdges.atEnd}
-        >
+        <div>
             <div
+                // NOTE - Conecta el contenedor con nuestra referencia y con Embla.
                 ref={setMarqueeRef}
+                // NOTE - Intenta reanudar al salir el mouse, respetando la pausa manual.
                 onMouseLeave={resumeAfterMouseLeave}
-                onTouchStart={pauseOnTouch}
-                onTouchEnd={resumeAfterTouch}
-                onTouchCancel={resumeAfterTouch}
-                onScroll={updateScrollEdges}
                 className="project-marquee overflow-hidden py-3"
             >
-                <ul className="project-marquee-list flex w-max gap-4 pr-4 md:w-auto">
+                <ul className="project-marquee-list flex gap-4 pr-4">
                     {projects.map((project) => {
                         const title = t(`projects.${project.id}.title`, {
                             defaultValue: project.title,
@@ -283,14 +228,13 @@ export default function ProjectMarquee({
                     type="button"
                     aria-label={t("projectMarquee.previous")}
                     onClick={() => {
-                        if (window.matchMedia("(width < 48rem)").matches) {
-                            scrollMobileProject(-1);
-                            return;
-                        }
+
                         const autoScroll = emblaApi?.plugins()?.autoScroll;
 
                         autoScroll?.stop();
-                        emblaApi?.scrollPrev();
+                        emblaApi?.scrollPrev(
+                            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        );
                         if (
                             !manuallyPausedRef.current &&
                             !window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -307,14 +251,12 @@ export default function ProjectMarquee({
                     type="button"
                     aria-label={t("projectMarquee.next")}
                     onClick={() => {
-                        if (window.matchMedia("(width < 48rem)").matches) {
-                            scrollMobileProject(1);
-                            return;
-                        }
                         const autoScroll = emblaApi?.plugins()?.autoScroll;
 
                         autoScroll?.stop();
-                        emblaApi?.scrollNext();
+                        emblaApi?.scrollNext(
+                            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        );
                         if (
                             !manuallyPausedRef.current &&
                             !window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -330,7 +272,7 @@ export default function ProjectMarquee({
                 <button
                     type="button"
                     onClick={toggleAutoScroll}
-                    className="action-button action-secondary ml-auto hidden cursor-pointer md:inline-flex motion-reduce:hidden"
+                    className="action-button action-secondary ml-auto cursor-pointer motion-reduce:hidden"
                     aria-label={
                         isPlaying
                             ? t("projectMarquee.pauseLabel")
@@ -338,20 +280,6 @@ export default function ProjectMarquee({
                     }
                 >
                     {isPlaying ? t("projectMarquee.pause") : t("projectMarquee.resume")}
-                </button>
-                <button
-                    type="button"
-                    onClick={() => setMobilePaused((paused) => !paused)}
-                    className="action-button action-secondary ml-auto cursor-pointer md:hidden motion-reduce:hidden"
-                    aria-label={
-                        mobilePaused
-                            ? t("projectMarquee.resumeLabel")
-                            : t("projectMarquee.pauseLabel")
-                    }
-                >
-                    {mobilePaused
-                        ? t("projectMarquee.resume")
-                        : t("projectMarquee.pause")}
                 </button>
             </div>
         </div>

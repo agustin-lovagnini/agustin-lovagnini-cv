@@ -10,7 +10,6 @@
     "shareText": "Conocé mi portfolio profesional."
   },
   "projectCard": {
-    "featured": "Proyecto destacado",
     "viewProject": "Ver proyecto",
     "viewPage": "Ver página",
     "viewPageLabel": "Ver página: {{title}} (abre en otra pestaña)",

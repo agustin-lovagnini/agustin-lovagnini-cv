@@ -37,16 +37,12 @@
       "description": "Design of a professional card with contact information."
     },
     "page": {
-      "badge": "Selected Portfolio",
-      "areas": "/ Frontend and Backend",
       "heading": "Featured <highlight>Projects</highlight>",
       "description": "Explore my web development projects, from interactive interfaces to full stack applications. Each one reflects the challenges, technologies, and lessons from my journey.",
-      "scrollPrompt": "Scroll to explore",
       "featuredHeading": "Projects that represent my work",
       "evolutionTitle": "My evolution as a developer",
       "evolutionDescription": "My first projects and the evolution of my skills over time."
     },
-    "contactEyebrow": "Your next project starts here",
     "contactTitle": "Do you have a project in mind or need a developer for your team?",
     "contactDescription": "I'm open to job opportunities and frontend and full stack collaborations. If you have a proposal, I'd love to hear about it.",
     "contactButton": "Contact me",
