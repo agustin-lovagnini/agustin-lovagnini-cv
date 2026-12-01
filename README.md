@@ -2,17 +2,25 @@
 
 ![Portada del portfolio de Agustín Lovagnini, Full Stack Developer](public/images/og/og-agustin-lovagnini.jpg)
 
-Portfolio personal desarrollado con **Next.js, React, TypeScript y Tailwind CSS**. Reúne mi perfil profesional, formación, certificaciones y proyectos de desarrollo web, con una interfaz oscura y detalles dorados.
+Soy **Agustín Lovagnini, desarrollador Full Stack con especial interés en Frontend, diseño de interfaces y experiencia de usuario**. Este portfolio es mi presentación profesional: un espacio para conocer mi perfil, explorar mis proyectos, consultar mi formación y contactarme por oportunidades laborales o colaboraciones.
+
+Desarrollado con **Next.js, React, TypeScript y Tailwind CSS**, reúne mi trabajo en cuatro páginas, disponibles en español e inglés, con una identidad visual oscura y detalles dorados. También documenta mi aprendizaje y la evolución de mis primeras prácticas hacia aplicaciones con componentes reutilizables.
 
 [Ver portfolio](https://agustinlovagnini.com/) · [Capturas](#capturas-de-pantalla) · [Instalación](#instalación-y-ejecución-local) · [Contacto](#contacto)
 
 > **Disponible online:** [Visitá mi portfolio](https://agustinlovagnini.com/).
+
+**Estado:** el rediseño V2 está terminado e integrado en `develop-v2`, pendiente de publicación en `main` y comprobación del despliegue. El enlace público puede mostrar todavía la versión anterior.
 
 ## Sobre el proyecto
 
 Soy Agustín Lovagnini, desarrollador Full Stack con especial interés en el Frontend, el diseño y la experiencia de usuario. Este portfolio presenta mi trabajo a equipos de desarrollo, reclutadores y personas interesadas en colaborar.
 
 También representa la evolución de mi [portfolio anterior con HTML, CSS y Sass](https://github.com/agustin-lovagnini/agustin-lovagnini-cv-web) y mi aprendizaje práctico de React, Next.js y TypeScript.
+
+Durante el rediseño utilicé Impeccable como apoyo para explorar y revisar la interfaz, y Codex como mentor técnico y asistencia de desarrollo. La configuración compartida de Impeccable se conserva para continuar desde dos computadoras; sus estados y resultados temporales permanecen fuera de Git.
+
+La próxima etapa, **v2.1.0**, incorporará una API de contacto propia dentro de Next.js, conservando el diseño y ambos idiomas. Se desarrollará después de publicar V2; actualmente el formulario utiliza Formspree. El alcance y el orden de aprendizaje están en [PLAN-V2.md](docs/PLAN-V2.md).
 
 ## Funcionalidades
 
@@ -188,6 +196,8 @@ Los catálogos se mantienen separados de la presentación. Los componentes con C
 
 El portfolio combina navegación por teclado, estados de foco, textos alternativos y soporte para la preferencia de movimiento reducido. Durante la revisión se realizaron pruebas manuales de navegación, formulario, enlaces, lector de pantalla y visualización responsive, incluida la orientación horizontal en celular.
 
+### Diseño anterior · Lighthouse
+
 Las mediciones de Lighthouse del **17 de noviembre de 2026**, realizadas sobre el sitio público en incógnito, registraron:
 
 | Categoría | Móvil | Escritorio |
@@ -198,6 +208,21 @@ Las mediciones de Lighthouse del **17 de noviembre de 2026**, realizadas sobre e
 | SEO | 100 | 100 |
 
 Los resultados corresponden a las cuatro páginas en esas ejecuciones de laboratorio del diseño anterior; no son mediciones del rediseño V2. Pueden variar según el dispositivo, la conexión y la versión del sitio. No sustituyen las pruebas manuales de accesibilidad.
+
+### Rediseño V2 · Lighthouse móvil
+
+El **1 de diciembre de 2026** se realizaron mediciones con Lighthouse en modo móvil sobre la compilación de producción local (`npm run build` y `npm run start`, en `http://localhost:3100`), en las cuatro páginas en español. Los resultados siguientes corresponden a las capturas de los informes aportadas por el propietario:
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inicio (`/es`) | 95 | 100 | 100 | 100 | 2,9 s | 0 |
+| Sobre mí (`/es/sobre-mi`) | 94 | 100 | 100 | 100 | 3,0 s | 0 |
+| Proyectos (`/es/proyectos`) | 91 | 100 | 100 | 100 | 3,2 s | 0 |
+| Contacto (`/es/contacto`) | 95 | 100 | 100 | 100 | 2,7 s | 0 |
+
+Una ejecución anterior de Inicio móvil registró 82 en rendimiento; la repetición mostrada en la tabla registró 95 sin cambios de código entre ambas. Son mediciones individuales de laboratorio y no garantizan el mismo resultado en cada ejecución ni representan datos de usuarios reales. Los resultados locales de V2 y los del sitio público anterior se obtuvieron en entornos distintos y no constituyen una comparación directa de rendimiento.
+
+Quedan pendientes las mediciones de V2 en escritorio y la comprobación del despliegue público. El LCP observado es una oportunidad de mejora; un 100 en las categorías automáticas no certifica accesibilidad completa ni seguridad y no reemplaza las pruebas manuales.
 
 El proyecto continúa evolucionando. Las instrucciones de desarrollo están en [AGENTS.md](AGENTS.md), el seguimiento de la V2 en [PLAN-V2.md](docs/PLAN-V2.md) y los cambios por versión en [CHANGELOG.md](CHANGELOG.md).
 

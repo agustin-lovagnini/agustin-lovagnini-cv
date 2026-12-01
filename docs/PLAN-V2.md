@@ -9,8 +9,7 @@ Completar v2.0.0 con contenido simplificado, español e inglés mediante i18next
 - **v1.0.0:** versión actualmente publicada. Se mantiene en producción hasta que v2.0.0 esté terminada, probada y aprobada.
 - **v2.0.0:** simplificación del contenido, idiomas y rediseño. El formulario continúa utilizando Formspree.
 - **v2.1.0:** backend propio del formulario, como funcionalidad nueva compatible con el portfolio existente. Se comienza después de publicar v2.0.0; en v2.0.0 se conserva el formulario actual con Formspree.
-- `develop-v2` es la rama de integración de v2.0.0. La etapa `feature/i18next` está terminada e integrada. `feature/rediseno` ya existe y contiene el rediseño de Inicio en desarrollo; probarla e integrarla a `develop-v2` solo con autorización.
-- El propietario confirmó la eliminación de `feature/i18next` localmente y en GitHub. Comprobar la existencia de `feature/rediseno` antes de crearla.
+- `develop-v2` contiene idiomas y rediseño integrados; publicación en `main` pendiente. El diseño está terminado por confirmación del propietario. Verificar en Git la existencia de ramas antes de operar; no recrear ramas de etapas cerradas.
 
 ```text
 develop-v2
@@ -22,6 +21,19 @@ develop-v2
 ```
 
 Integrar una funcionalidad a `develop-v2` no significa publicarla. Los push a `main` despliegan producción; no integrar ni subir allí trabajo incompleto. No cambiar la identificación de la versión publicada ni crear tags de v2 antes del cierre aprobado.
+
+## Estado actual — 2026-12-01
+
+Este estado prevalece sobre los registros históricos de continuidad que aparecen más abajo.
+
+- Diseño de las cuatro páginas terminado y aprobado por el propietario; idiomas y rediseño integrados en `develop-v2` en `c799d4b`. Publicación V2 en `main` todavía pendiente.
+- El propietario confirmó botones/enlaces, pausa al redimensionar, inglés en las cuatro páginas y formulario con envío y recepción. Conservar el alcance manual de estas pruebas.
+- Lint 0 errores y 93 advertencias en scripts de Impeccable, TypeScript y build correctos. Rutas ES/EN, redirecciones, robots, sitemap y 404 comprobados localmente.
+- Lighthouse móvil local ES: Inicio 95, Sobre mí 94, Proyectos 91 y Contacto 95; las otras tres categorías en 100 y CLS 0. Resultados y contexto en README. Una ejecución previa de Inicio dio 82; no ocultar la variación ni atribuirla a una causa no comprobada.
+- Antes de publicar, verificar `SITE_URL` de producción: debe corresponder a `https://agustinlovagnini.com`. No está comprobada; el propietario solo indicó que no la modificó.
+- Guardar documentación actualizada, revisar referencias de Git y preparar integración/push a `main` con el propietario. Vercel ya publica desde `main`; comprobar el despliegue y realizar Lighthouse final en el dominio público en móvil/escritorio. Luego actualizar README con esos resultados sin presentarlos anticipadamente como medidos.
+- Conservar la skill, hooks y configuración compartida de Impeccable en Git, con archivos locales/temporales ignorados. Capturas reales anteriores y V2 permanecen; maquetas retiradas a pedido del propietario.
+- Solo después de verificar producción, eliminar `develop-v2` según lo autorizado y crear `feature/formulario-backend` desde `main` actualizada. V2.1.0 sigue sin implementar; alcance educativo y herramientas detallados en su sección. No crear tags ni publicar por esta actualización documental.
 
 ## Preparación
 
@@ -36,15 +48,15 @@ Integrar una funcionalidad a `develop-v2` no significa publicarla. Los push a `m
 
 ## v2.0.0 — Etapa 1: simplificación del portfolio
 
-- **Estado:** En desarrollo, en `develop-v2`.
+- **Estado:** simplificación y rediseño terminados por confirmación del propietario; revisión de publicación según el estado actual.
 - [x] Revisar Inicio: presentación simplificada, retrato ajustado y proyectos destacados en tarjetas compactas. El propietario confirmó el resultado visual en móvil y escritorio.
 - [x] Simplificar textos de Sobre mí, Proyectos y Contacto y las competencias profesionales, conservando formación y tecnologías.
 - [x] Mejorar la legibilidad del texto en escritorio.
 - [x] Simplificar los accesos a contacto de Inicio.
 - [x] Agregar las doce URLs de repositorios y los botones de GitHub junto a «Ver proyecto ↗».
-- [ ] Completar la revisión visual de las tarjetas y sus botones en móvil y escritorio.
-- [ ] Revisar repeticiones restantes y el enlace de exploración de Sobre mí.
-- [ ] Probar las cuatro páginas antes de cerrar la etapa.
+- [x] Completar la revisión visual de las tarjetas y sus botones en móvil y escritorio, confirmada por el propietario.
+- [x] Simplificar repeticiones y retirar el antiguo enlace de exploración junto con ScrollPrompt.
+- [x] Probar las cuatro páginas según las comprobaciones técnicas y manuales registradas; mantener las verificaciones públicas pendientes.
 
 ## v2.0.0 — Etapa 2: español e inglés con i18next
 
@@ -65,12 +77,12 @@ Integrar una funcionalidad a `develop-v2` no significa publicarla. Los push a `m
 
 - [x] Crear `feature/rediseno`; comprobada como rama activa el 2026-11-27. No se verificó de nuevo su ascendencia ni se hizo fetch en esta actualización.
 - [x] Preparar el uso temporal de Impeccable, explicando y autorizando su incorporación: skill 4.11.1 y hooks locales al proyecto; contexto aprobado en `PRODUCT.md`.
-- [x] Aprobar las propuestas de Inicio: A para escritorio y segunda revisión móvil. Referencias en `docs/design/inicio-propuesta-a.png` (panel de escritorio) y `docs/design/inicio-mobile-aprobado.png`. Las otras páginas todavía no tienen propuestas aprobadas.
-- [ ] Trabajar Inicio, Sobre mí, Proyectos y Contacto de a una página por vez.
-- [ ] Conservar proyectos destacados y secundarios, certificados, tecnologías, enlaces y funcionalidades existentes.
+- [x] Aprobar e implementar Inicio, Sobre mí A1 ajustado, Proyectos D ajustado y Contacto A. Maquetas históricas retiradas; capturas reales en `docs/screenshots-v2/`.
+- [x] Trabajar Inicio, Sobre mí, Proyectos y Contacto de a una página por vez.
+- [x] Conservar proyectos destacados y secundarios, certificados, tecnologías, enlaces y funcionalidades existentes.
 - [ ] Mantener ambos idiomas, accesibilidad, responsive y SEO.
-- [ ] Conservar Formspree y comprobar que continúa enviando mensajes.
-- [ ] Revisar e integrar la rama a `develop-v2` con autorización.
+- [x] Conservar Formspree y comprobar que continúa enviando mensajes, confirmado por el propietario en ambos idiomas.
+- [x] Integrar el rediseño a `develop-v2` con autorización; revisión pública final pendiente.
 
 ### Punto de continuidad — 2026-11-30: commit de rediseño, limpieza y lectura
 
@@ -158,8 +170,10 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 ## v2.0.0 — Revisión final y publicación
 
 - [ ] Revisar responsive, accesibilidad, SEO, rendimiento y seguridad básica.
-- [ ] Probar ambos idiomas, formulario con Formspree, enlaces, navegación, CV y certificados.
-- [ ] Ejecutar lint y compilación de producción.
+- [x] Probar ambos idiomas, formulario con Formspree, enlaces, navegación, CV y certificados según las confirmaciones manuales registradas.
+- [x] Ejecutar lint, TypeScript y compilación de producción; registrar advertencias de terceros, no confundirlas con errores.
+- [ ] Verificar `SITE_URL` de producción y, tras el despliegue, canónicas y sitemap del dominio público.
+- [ ] Medir Lighthouse final de V2 en móvil/escritorio sobre el dominio público y actualizar README.
 - [ ] Actualizar README, CHANGELOG y este plan con el estado real.
 - [ ] Revisar v2.0.0 terminada y autorizar su integración a `main` y publicación.
 - [ ] Confirmar el commit de publicación y autorizar la creación del tag `v2.0.0`.

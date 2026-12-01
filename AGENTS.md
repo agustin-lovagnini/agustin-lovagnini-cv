@@ -237,7 +237,18 @@ Se permite inspeccionar y leer archivos para comprender el proyecto, sin modific
 
 ## 11. Seguimiento de revisión y publicación
 
-Registro actualizado el 2026-11-30. Priorizar el punto de continuidad siguiente; los registros anteriores conservan su fecha y alcance histórico.
+Registro actualizado el 2026-12-01. Priorizar el punto de continuidad siguiente; los registros anteriores conservan su fecha y alcance histórico.
+
+### Continuidad V2 — 1 de diciembre de 2026: cierre del diseño y preparación de publicación
+
+- El propietario dio por terminado el rediseño. Tras deshacer una primera integración por pedido expreso, volvió a autorizar la integración en `develop-v2`; se realizó por fast-forward a `c799d4b`. Estado observado al actualizar: `develop-v2` sincronizada con su referencia remota, solo README modificado antes de esta actualización documental. Consultar Git al retomar; no inferir publicación desde el merge.
+- Conservar versionados `.agents/skills/impeccable/`, `.codex/hooks.json`, `.impeccable/config.json` y `.impeccable/build/.gitignore` para trabajo en dos PCs. Configuración local, estado y resultados temporales siguen ignorados. Se descartó retirar la herramienta del repositorio.
+- El propietario confirmó pausa/reanudación del carrusel al redimensionar, botones/enlaces y ahora inglés en las cuatro páginas y formulario con envío/recepción. Son pruebas manuales aportadas, no automatización exhaustiva ni pruebas nuevas de lector de pantalla.
+- Controles de la compilación de producción: lint 0 errores/93 advertencias en scripts de Impeccable, TypeScript y build correctos. Las ocho rutas respondieron 200 en la comprobación local; redirecciones antiguas 308, robots/sitemap 200 y ruta inexistente 404.
+- Lighthouse móvil local ES aportado en capturas: Inicio 95, Sobre mí 94, Proyectos 91, Contacto 95; accesibilidad/buenas prácticas/SEO 100 y CLS 0 en las cuatro. LCP 2,9/3,0/3,2/2,7 s respectivamente. Inicio tuvo una ejecución anterior de 82 sin cambios de código; no inventar causa ni presentar un resultado individual como garantía. Mediciones de escritorio y del dominio público de V2 pendientes.
+- `SITE_URL` de producción NO verificada: el propietario indicó que no la cambió; eso no demuestra su valor. Comprobar `https://agustinlovagnini.com` antes de publicar y canónicas/sitemap del despliegue. Vercel ya tiene producción en `main`, demostrado en captura del propietario; no se consultó su configuración en esta actualización.
+- Actualización de README, CHANGELOG, este archivo y PLAN-V2 autorizada. No publicar ni crear tags como efecto de documentar. Próximo paso: revisar y guardar documentación, actualizar referencias Git, verificar configuración de producción y preparar integración a `main` con el propietario; comprobar despliegue público antes de eliminar `develop-v2`.
+- Después de publicar/verificar V2: crear `feature/formulario-backend` desde `main` actualizada para v2.1.0. Mantener diseño/ES/EN y Formspree hasta comprobar reemplazo. Enseñar API de prueba sin correo, validación TypeScript manual, fetch/estados, luego Zod, Resend, Turnstile y Upstash; detalles en PLAN-V2. El propietario programa paso a paso. No iniciar backend ni instalar dependencias todavía.
 
 ### Continuidad V2 — 30 de noviembre de 2026: limpieza, tipografía y commit del avance
 
