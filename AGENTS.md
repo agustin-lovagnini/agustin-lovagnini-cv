@@ -239,7 +239,15 @@ Se permite inspeccionar y leer archivos para comprender el proyecto, sin modific
 
 Registro actualizado el 2026-12-01. Priorizar el punto de continuidad siguiente; los registros anteriores conservan su fecha y alcance histórico.
 
-### Continuidad V2 — 1 de diciembre de 2026: cierre del diseño y preparación de publicación
+### Continuidad V2 — 1 de diciembre de 2026: publicación y Lighthouse móvil público
+
+- El propietario confirmó `SITE_URL` correcta para Production, guardó la documentación, integró `develop-v2` en `main` y confirmó push y actualización de Vercel. Al comenzar esta actualización documental, Git mostró `main...origin/main` sin cambios pendientes. V2 publicada según el propietario; no confundir este registro con creación del tag.
+- Capturas actuales de Lighthouse sobre https://agustinlovagnini.com en ES/móvil: Inicio 97, Sobre mí 95, Proyectos 97, Contacto 97; accesibilidad/buenas prácticas/SEO 100 en las cuatro, LCP 2,3 s y CLS 0. Evidencia aportada por el propietario, sin nueva ejecución automatizada del agente ni garantía exhaustiva de accesibilidad/seguridad. No afirmar que se midió escritorio.
+- README muestra estos resultados públicos como referencia principal y conserva los locales en un desplegable y los del diseño anterior por separado. CHANGELOG registra v2.0.0 publicada; PLAN-V2 registra el estado real. Esta actualización de cuatro documentos fue autorizada; no autoriza por sí misma commit/push ni tag.
+- Pendientes: Lighthouse de escritorio, comprobación de canónicas/sitemap públicos y guardar/subir este cierre documental con autorización. Luego identificar commit para tag `v2.0.0`; comprobar integración antes de eliminar `develop-v2` local/remota. No afirmar tag ni eliminación realizados; comprobar Git al retomar.
+- Después, crear `feature/formulario-backend` desde `main` actualizada para v2.1.0; el tag `v2.1.0` corresponde al final de esa futura versión, no al comienzo. Mantener mentoría, diseño, ES/EN y Formspree hasta comprobar el reemplazo; no instalar servicios ni comenzar implementación sin el paso acordado.
+
+### Registro anterior — 1 de diciembre de 2026: cierre del diseño y preparación de publicación
 
 - El propietario dio por terminado el rediseño. Tras deshacer una primera integración por pedido expreso, volvió a autorizar la integración en `develop-v2`; se realizó por fast-forward a `c799d4b`. Estado observado al actualizar: `develop-v2` sincronizada con su referencia remota, solo README modificado antes de esta actualización documental. Consultar Git al retomar; no inferir publicación desde el merge.
 - Conservar versionados `.agents/skills/impeccable/`, `.codex/hooks.json`, `.impeccable/config.json` y `.impeccable/build/.gitignore` para trabajo en dos PCs. Configuración local, estado y resultados temporales siguen ignorados. Se descartó retirar la herramienta del repositorio.

@@ -2,9 +2,9 @@
 
 Los cambios importantes del portfolio se registran aquí por versión.
 
-## Sin publicar — v2.0.0
+## v2.0.0 — 2026-12-01
 
-Rediseño terminado por confirmación del propietario, integrado en `develop-v2` y pendiente de publicación. Registro actualizado el 1 de diciembre de 2026.
+Rediseño e idiomas integrados en `main` y desplegados en Vercel en https://agustinlovagnini.com/, según confirmación del propietario y capturas de Lighthouse del dominio público. El tag `v2.0.0` todavía no se creó en este cierre documental.
 
 - Rediseño de Inicio, Sobre mí, Proyectos y Contacto conservando la identidad negra y dorada, Inter y Space Grotesk.
 - Tarjetas de proyectos compartidas con variantes compacta y completa, filas alternadas y mayor separación del fondo.
@@ -14,7 +14,9 @@ Rediseño terminado por confirmación del propietario, integrado en `develop-v2`
 - Capturas anteriores y V2 conservadas para comparación en README.
 - Inglés y formulario, incluido envío y recepción, confirmados manualmente por el propietario.
 - Lint con 0 errores y 93 advertencias en scripts de Impeccable, TypeScript y build correctos. Lighthouse móvil local: rendimiento 91–95, otras categorías 100 y CLS 0 en las cuatro páginas ES; no equivale a auditoría exhaustiva.
-- Pendientes antes/después de publicar según corresponda: verificar `SITE_URL` de producción, integración y despliegue de V2, comprobación pública y mediciones finales de Lighthouse móvil/escritorio.
+- `SITE_URL` de Production confirmada por el propietario como `https://agustinlovagnini.com`.
+- Lighthouse móvil sobre el dominio público: Inicio 97, Sobre mí 95, Proyectos 97, Contacto 97; accesibilidad, buenas prácticas y SEO 100, LCP 2,3 s y CLS 0 en las cuatro páginas ES. Mediciones individuales aportadas en capturas; escritorio pendiente.
+- Pendientes de cierre: completar Lighthouse de escritorio, comprobar canónicas/sitemap públicos y registrar el tag y la limpieza de ramas cuando se realicen con autorización.
 
 - Preparación de la organización y documentación para el desarrollo de la V2.
 - Simplificación del encabezado y los textos de Sobre mí, conservando las secciones de formación y tecnologías.

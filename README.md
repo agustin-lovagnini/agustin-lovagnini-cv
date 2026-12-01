@@ -10,7 +10,7 @@ Desarrollado con **Next.js, React, TypeScript y Tailwind CSS**, reúne mi trabaj
 
 > **Disponible online:** [Visitá mi portfolio](https://agustinlovagnini.com/).
 
-**Estado:** el rediseño V2 está terminado e integrado en `develop-v2`, pendiente de publicación en `main` y comprobación del despliegue. El enlace público puede mostrar todavía la versión anterior.
+**Estado:** V2 publicada en [agustinlovagnini.com](https://agustinlovagnini.com/) el 1 de diciembre de 2026, tras integrar el rediseño y los idiomas en `main`. El formulario conserva Formspree; el backend propio está planificado para v2.1.0.
 
 ## Sobre el proyecto
 
@@ -209,7 +209,21 @@ Las mediciones de Lighthouse del **17 de noviembre de 2026**, realizadas sobre e
 
 Los resultados corresponden a las cuatro páginas en esas ejecuciones de laboratorio del diseño anterior; no son mediciones del rediseño V2. Pueden variar según el dispositivo, la conexión y la versión del sitio. No sustituyen las pruebas manuales de accesibilidad.
 
-### Rediseño V2 · Lighthouse móvil
+### V2 publicada · Lighthouse móvil
+
+Mediciones del **1 de diciembre de 2026** sobre **https://agustinlovagnini.com**, en las cuatro páginas en español y modo móvil. Resultados de las capturas de Lighthouse aportadas por el propietario después del despliegue en Vercel:
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inicio (`/es`) | 97 | 100 | 100 | 100 | 2,3 s | 0 |
+| Sobre mí (`/es/sobre-mi`) | 95 | 100 | 100 | 100 | 2,3 s | 0 |
+| Proyectos (`/es/proyectos`) | 97 | 100 | 100 | 100 | 2,3 s | 0 |
+| Contacto (`/es/contacto`) | 97 | 100 | 100 | 100 | 2,3 s | 0 |
+
+Son resultados individuales de laboratorio, no datos de usuarios reales ni una garantía para todas las ejecuciones. Un 100 en las categorías automáticas no certifica accesibilidad completa ni seguridad y no reemplaza las pruebas manuales. Las mediciones de V2 en escritorio todavía están pendientes.
+
+<details>
+<summary>Mediciones locales previas a la publicación de V2</summary>
 
 El **1 de diciembre de 2026** se realizaron mediciones con Lighthouse en modo móvil sobre la compilación de producción local (`npm run build` y `npm run start`, en `http://localhost:3100`), en las cuatro páginas en español. Los resultados siguientes corresponden a las capturas de los informes aportadas por el propietario:
 
@@ -222,7 +236,9 @@ El **1 de diciembre de 2026** se realizaron mediciones con Lighthouse en modo m�
 
 Una ejecución anterior de Inicio móvil registró 82 en rendimiento; la repetición mostrada en la tabla registró 95 sin cambios de código entre ambas. Son mediciones individuales de laboratorio y no garantizan el mismo resultado en cada ejecución ni representan datos de usuarios reales. Los resultados locales de V2 y los del sitio público anterior se obtuvieron en entornos distintos y no constituyen una comparación directa de rendimiento.
 
-Quedan pendientes las mediciones de V2 en escritorio y la comprobación del despliegue público. El LCP observado es una oportunidad de mejora; un 100 en las categorías automáticas no certifica accesibilidad completa ni seguridad y no reemplaza las pruebas manuales.
+Estas mediciones locales se conservan como antecedente; los resultados móviles del dominio público figuran en la tabla principal de V2.
+
+</details>
 
 El proyecto continúa evolucionando. Las instrucciones de desarrollo están en [AGENTS.md](AGENTS.md), el seguimiento de la V2 en [PLAN-V2.md](docs/PLAN-V2.md) y los cambios por versión en [CHANGELOG.md](CHANGELOG.md).
 

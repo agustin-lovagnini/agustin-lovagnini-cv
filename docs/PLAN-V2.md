@@ -6,10 +6,10 @@ Completar v2.0.0 con contenido simplificado, español e inglés mediante i18next
 
 ## Versiones y orden acordado
 
-- **v1.0.0:** versión actualmente publicada. Se mantiene en producción hasta que v2.0.0 esté terminada, probada y aprobada.
-- **v2.0.0:** simplificación del contenido, idiomas y rediseño. El formulario continúa utilizando Formspree.
+- **v1.0.0:** versión anterior, conservada en el historial y su tag.
+- **v2.0.0:** publicada el 2026-12-01 según confirmación del propietario. Simplificación del contenido, idiomas y rediseño. El formulario continúa utilizando Formspree; tag de V2 pendiente.
 - **v2.1.0:** backend propio del formulario, como funcionalidad nueva compatible con el portfolio existente. Se comienza después de publicar v2.0.0; en v2.0.0 se conserva el formulario actual con Formspree.
-- `develop-v2` contiene idiomas y rediseño integrados; publicación en `main` pendiente. El diseño está terminado por confirmación del propietario. Verificar en Git la existencia de ramas antes de operar; no recrear ramas de etapas cerradas.
+- Idiomas y rediseño integrados en `main` y publicados en Vercel. Verificar integración y existencia de `develop-v2` antes de eliminarla; no recrear ramas de etapas cerradas.
 
 ```text
 develop-v2
@@ -26,12 +26,13 @@ Integrar una funcionalidad a `develop-v2` no significa publicarla. Los push a `m
 
 Este estado prevalece sobre los registros históricos de continuidad que aparecen más abajo.
 
-- Diseño de las cuatro páginas terminado y aprobado por el propietario; idiomas y rediseño integrados en `develop-v2` en `c799d4b`. Publicación V2 en `main` todavía pendiente.
+- Diseño de las cuatro páginas terminado y aprobado por el propietario; idiomas y rediseño integrados en `main`. El propietario confirmó push y despliegue de V2 en https://agustinlovagnini.com/. Al actualizar estos documentos, Git mostró `main...origin/main` limpia; consultar Git para identificar el commit exacto antes de crear un tag.
 - El propietario confirmó botones/enlaces, pausa al redimensionar, inglés en las cuatro páginas y formulario con envío y recepción. Conservar el alcance manual de estas pruebas.
 - Lint 0 errores y 93 advertencias en scripts de Impeccable, TypeScript y build correctos. Rutas ES/EN, redirecciones, robots, sitemap y 404 comprobados localmente.
 - Lighthouse móvil local ES: Inicio 95, Sobre mí 94, Proyectos 91 y Contacto 95; las otras tres categorías en 100 y CLS 0. Resultados y contexto en README. Una ejecución previa de Inicio dio 82; no ocultar la variación ni atribuirla a una causa no comprobada.
-- Antes de publicar, verificar `SITE_URL` de producción: debe corresponder a `https://agustinlovagnini.com`. No está comprobada; el propietario solo indicó que no la modificó.
-- Guardar documentación actualizada, revisar referencias de Git y preparar integración/push a `main` con el propietario. Vercel ya publica desde `main`; comprobar el despliegue y realizar Lighthouse final en el dominio público en móvil/escritorio. Luego actualizar README con esos resultados sin presentarlos anticipadamente como medidos.
+- `SITE_URL` de Production confirmada visualmente por el propietario como `https://agustinlovagnini.com`. Comprobación independiente de canónicas/sitemap del despliegue público pendiente.
+- Lighthouse móvil público ES, en capturas del 2026-12-01: Inicio 97, Sobre mí 95, Proyectos 97 y Contacto 97; accesibilidad/buenas prácticas/SEO 100, LCP 2,3 s y CLS 0 en todas. README muestra estos resultados como referencia pública, separados de las mediciones locales previas. Escritorio pendiente; no declarar auditoría exhaustiva por estos resultados automáticos.
+- Próximos pasos de cierre: medir escritorio público, comprobar canónicas/sitemap y guardar/subir esta actualización documental con autorización; identificar commit y crear/subir tag `v2.0.0` cuando se autorice. La documentación no crea tags ni modifica ramas por sí misma.
 - Conservar la skill, hooks y configuración compartida de Impeccable en Git, con archivos locales/temporales ignorados. Capturas reales anteriores y V2 permanecen; maquetas retiradas a pedido del propietario.
 - Solo después de verificar producción, eliminar `develop-v2` según lo autorizado y crear `feature/formulario-backend` desde `main` actualizada. V2.1.0 sigue sin implementar; alcance educativo y herramientas detallados en su sección. No crear tags ni publicar por esta actualización documental.
 
@@ -172,10 +173,12 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 - [ ] Revisar responsive, accesibilidad, SEO, rendimiento y seguridad básica.
 - [x] Probar ambos idiomas, formulario con Formspree, enlaces, navegación, CV y certificados según las confirmaciones manuales registradas.
 - [x] Ejecutar lint, TypeScript y compilación de producción; registrar advertencias de terceros, no confundirlas con errores.
-- [ ] Verificar `SITE_URL` de producción y, tras el despliegue, canónicas y sitemap del dominio público.
-- [ ] Medir Lighthouse final de V2 en móvil/escritorio sobre el dominio público y actualizar README.
-- [ ] Actualizar README, CHANGELOG y este plan con el estado real.
-- [ ] Revisar v2.0.0 terminada y autorizar su integración a `main` y publicación.
+- [x] Verificar `SITE_URL` de producción, confirmado por el propietario.
+- [ ] Comprobar canónicas y sitemap del dominio público tras el despliegue.
+- [x] Registrar Lighthouse móvil público de las cuatro páginas ES en README, a partir de las capturas aportadas.
+- [ ] Medir Lighthouse de V2 en escritorio sobre el dominio público y completar README.
+- [x] Actualizar README, CHANGELOG, AGENTS y este plan con publicación y resultados móviles; guardar/subir esta actualización todavía pendiente.
+- [x] Integrar V2 a `main` y publicarla; push y actualización de Vercel confirmados por el propietario.
 - [ ] Confirmar el commit de publicación y autorizar la creación del tag `v2.0.0`.
 - [ ] Comprobar la versión publicada antes de comenzar v2.1.0.
 
