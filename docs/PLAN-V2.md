@@ -7,7 +7,7 @@ Completar v2.0.0 con contenido simplificado, español e inglés mediante i18next
 ## Versiones y orden acordado
 
 - **v1.0.0:** versión anterior, conservada en el historial y su tag.
-- **v2.0.0:** publicada el 2026-12-01 según confirmación del propietario. Simplificación del contenido, idiomas y rediseño. El formulario continúa utilizando Formspree; tag de V2 pendiente.
+- **v2.0.0:** publicada el 2026-12-01 según confirmación del propietario. Simplificación del contenido, idiomas y rediseño. El formulario continúa utilizando Formspree; tag local `v2.0.0` comprobado al iniciar v2.1.0, subida confirmada por el propietario.
 - **v2.1.0:** backend propio del formulario, como funcionalidad nueva compatible con el portfolio existente. Se comienza después de publicar v2.0.0; en v2.0.0 se conserva el formulario actual con Formspree.
 - Idiomas y rediseño integrados en `main` y publicados en Vercel. Verificar integración y existencia de `develop-v2` antes de eliminarla; no recrear ramas de etapas cerradas.
 
@@ -184,6 +184,16 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 
 ## v2.1.0 — Formulario con backend propio (versión futura)
 
+### Continuidad de aprendizaje — 2026-12-01
+
+Etapa iniciada tras publicar V2. Rama `feature/formulario-backend` creada y vinculada al remoto; `develop-v2` retirada localmente y tag `v2.0.0` presente. No recrear develop-v2 ni crear tag v2.1.0 al comenzar. Este punto prevalece sobre pendientes históricos de preparación de ramas.
+
+Implementado un POST de prueba en `app/api/contacto/route.ts`: lectura JSON con try/catch, validación de objeto no nulo/no array y nombre obligatorio de tipo string, trim y longitud 1–100. Devuelve datos de prueba originales, sin envío ni almacenamiento; formulario de la página aún conectado a Formspree. Pruebas manuales curl confirmadas: JSON inválido/texto suelto/nombre con solo espacios → 400; nombre válido y nombre con espacios alrededor → 200.
+
+**Próximo paso exacto:** agregar existencia/tipo string de `email`; propuesta explicada pero todavía no escrita. Leer archivo al retomar, guiar al propietario, revisar tras «listo» y probar cada condición antes de avanzar a longitud/formato y demás campos. No instalar Zod/Resend/Turnstile/Upstash todavía. Comparaciones con Express y explicaciones sencillas de Next.js solicitadas; mantener todo en el mismo proyecto, páginas en app/[lang] y API en app/api.
+
+Guardado documental, commit y push de este ejercicio autorizados para traslado entre PCs, únicamente en esta rama; verificar resultado en Git. Sin autorización de merge, publicación ni tag nuevo. Controles de este avance se informan al completar el traslado.
+
 **No comenzar esta versión hasta publicar v2.0.0.** Mantener su diseño y ambos idiomas. No almacenar mensajes en una base de datos; las consultas deben llegar a `agustin.lovagnini.a@gmail.com`.
 
 Las herramientas siguientes forman el plan acordado, pero cada instalación o configuración requiere explicación y autorización. Revisar condiciones, límites gratuitos y posibles costos antes de configurar servicios.
@@ -208,8 +218,8 @@ No se prevé Express, un servidor separado ni una base de datos para mensajes. L
 
 ### Pasos de implementación
 
-- [ ] Preparar la base de desarrollo desde el código publicado de v2.0.0 y crear `feature/formulario-backend`.
-- [ ] Aprender Route Handlers y crear un endpoint de prueba `POST /api/contacto`, sin enviar correos reales.
+- [x] Preparar la base de desarrollo desde el código publicado de v2.0.0 y crear `feature/formulario-backend`.
+- [x] Aprender Route Handlers y crear un endpoint de prueba `POST /api/contacto`, sin enviar correos reales.
 - [ ] Validar manualmente con TypeScript en el servidor los campos obligatorios, tipos, formato de correo, longitudes y asuntos permitidos; comprender por qué la validación del navegador no basta.
 - [ ] Conectar el formulario mediante `fetch()` y comprender JSON, async/await y respuestas HTTP.
 - [ ] Incorporar estados accesibles de carga, éxito y error, traducidos a ambos idiomas.

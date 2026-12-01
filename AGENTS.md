@@ -239,7 +239,16 @@ Se permite inspeccionar y leer archivos para comprender el proyecto, sin modific
 
 Registro actualizado el 2026-12-01. Priorizar el punto de continuidad siguiente; los registros anteriores conservan su fecha y alcance histórico.
 
-### Continuidad V2 — 1 de diciembre de 2026: publicación y Lighthouse móvil público
+### Continuidad v2.1.0 — 1 de diciembre de 2026: primer endpoint, traslado a otra PC
+
+- Rama activa comprobada: `feature/formulario-backend`, con seguimiento remoto. `main` en `b283e15`; tag local `v2.0.0` presente y `develop-v2` ya no existe localmente. El propietario confirmó previamente push del tag y eliminación remota de la rama; en este registro no se consultó el remoto para esas operaciones.
+- Primer ejercicio implementado personalmente en `app/api/contacto/route.ts`: POST lee JSON en `formData: unknown`, captura errores de lectura con respuesta 400, exige objeto no nulo ni array, comprueba existencia/tipo string de `nombre` y valida longitud 1–100 tras trim(). La respuesta de prueba devuelve el objeto original en `data`, sin normalizarlo ni guardarlo. No hay envío de correo, servicios nuevos ni conexión con el formulario; este conserva Formspree.
+- Pruebas curl aportadas por el propietario: JSON mal escrito y texto suelto rechazados con 400; objeto con nombre de texto aceptado con 200; nombre con solo espacios rechazado y nombre con espacios alrededor aceptado. No atribuir pruebas de límites exactos, null/arrays ni email que no se realizaron.
+- **Retomar aquí:** agregar validación de existencia y tipo texto de `email` antes del return de éxito. Fue propuesta pero aún NO está escrita en el archivo inspeccionado. Después probar casos faltante/tipo incorrecto/correcto, continuar trim/longitud/formato y luego los demás campos reales. No entregar toda la implementación de golpe.
+- Mentoría: el propietario escribe, Codex lee antes de citar líneas, explica cada paso y espera «listo». Comparar con Express cuando ayude: carpeta/POST en vez de app.post, request.json() en vez de middleware express.json()/req.body, Response.json() en vez de res.json(). Explicar unknown, cortocircuito de ||, try/catch y validación por capas. No usar Express ni separar frontend/backend; decisión acordada: app/[lang] para páginas y app/api para endpoints.
+- El propietario autorizó guardar seguimiento, commit y push de este avance solo en `feature/formulario-backend` para cambiar de PC. Consultar Git para resultado real; no merge a main, publicación ni tag v2.1.0 autorizados por este traslado. Los pendientes públicos de V2 (Lighthouse escritorio/canónicas/sitemap) conservan su alcance.
+
+### Registro anterior — 1 de diciembre de 2026: publicación y Lighthouse móvil público
 
 - El propietario confirmó `SITE_URL` correcta para Production, guardó la documentación, integró `develop-v2` en `main` y confirmó push y actualización de Vercel. Al comenzar esta actualización documental, Git mostró `main...origin/main` sin cambios pendientes. V2 publicada según el propietario; no confundir este registro con creación del tag.
 - Capturas actuales de Lighthouse sobre https://agustinlovagnini.com en ES/móvil: Inicio 97, Sobre mí 95, Proyectos 97, Contacto 97; accesibilidad/buenas prácticas/SEO 100 en las cuatro, LCP 2,3 s y CLS 0. Evidencia aportada por el propietario, sin nueva ejecución automatizada del agente ni garantía exhaustiva de accesibilidad/seguridad. No afirmar que se midió escritorio.
