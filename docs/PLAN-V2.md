@@ -171,15 +171,36 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 
 Las herramientas siguientes forman el plan acordado, pero cada instalación o configuración requiere explicación y autorización. Revisar condiciones, límites gratuitos y posibles costos antes de configurar servicios.
 
+### Enfoque y herramientas acordados — 2026-12-01
+
+El objetivo educativo es programar y comprender un backend propio que utilice servicios externos para responsabilidades concretas. Nuestra API recibirá los datos, aplicará validaciones y límites, verificará la protección contra bots, solicitará el envío del correo y responderá al navegador manejando los errores. Usar estos servicios también es hacer backend; no implica administrar personalmente servidores de correo o almacenamiento.
+
+| Herramienta | Responsabilidad prevista |
+|---|---|
+| Next.js Route Handlers + TypeScript | Implementar `app/api/contacto/route.ts`, que recibe `POST /api/contacto`, y coordinar la lógica del servidor dentro del proyecto actual. |
+| `fetch()` y estado de React | Conectar el formulario con nuestra API y mostrar carga, éxito y error de forma accesible en ES/EN. |
+| Zod | Validar los datos en el servidor, después de aprender a implementar esas comprobaciones manualmente con TypeScript. |
+| Resend | Entregar las consultas por correo; nuestro backend decide el contenido, destinatario y manejo de fallos. |
+| Cloudflare Turnstile | Ayudar a bloquear bots mediante una comprobación que el backend debe verificar. |
+| Upstash Redis | Almacenar contadores temporales compartidos para limitar envíos; no guardar el contenido de los mensajes. |
+| Vercel | Alojar el sitio y ejecutar nuestra API, probando primero en un Preview. |
+
+No se prevé Express, un servidor separado ni una base de datos para mensajes. Las credenciales de los servicios deben permanecer en el servidor. La elección de herramientas es un plan, no una instalación ni una configuración ya realizadas.
+
+**Orden de aprendizaje:** primero una API de prueba sin servicios ni correos reales; después validación manual con TypeScript, conexión del formulario y estados de respuesta; luego comparar la validación propia con Zod, incorporar el envío real y agregar las protecciones antes de publicar. Mantener la mentoría: explicar cada concepto, el propietario programa de a un paso y Codex revisa antes de avanzar.
+
+### Pasos de implementación
+
 - [ ] Preparar la base de desarrollo desde el código publicado de v2.0.0 y crear `feature/formulario-backend`.
 - [ ] Aprender Route Handlers y crear un endpoint de prueba `POST /api/contacto`, sin enviar correos reales.
+- [ ] Validar manualmente con TypeScript en el servidor los campos obligatorios, tipos, formato de correo, longitudes y asuntos permitidos; comprender por qué la validación del navegador no basta.
 - [ ] Conectar el formulario mediante `fetch()` y comprender JSON, async/await y respuestas HTTP.
-- [ ] Validar los campos reales con Zod en el servidor.
+- [ ] Incorporar estados accesibles de carga, éxito y error, traducidos a ambos idiomas.
+- [ ] Comparar las validaciones manuales con Zod y adoptar un esquema para los campos reales en el servidor.
 - [ ] Configurar Resend, verificar el dominio y proteger las claves mediante variables de entorno.
 - [ ] Configurar remitente autorizado, destinatario y `replyTo`; avisar antes de enviar correos reales.
 - [ ] Integrar Cloudflare Turnstile con verificación del token en el backend.
 - [ ] Implementar rate limiting con Upstash Redis; evaluar inicialmente tres envíos cada diez minutos por origen y revisar cómo identificarlo de forma fiable.
-- [ ] Incorporar estados accesibles de carga, éxito y error, traducidos a ambos idiomas.
 - [ ] Revisar tamaño de solicitudes, contenido del mensaje, secretos, errores y fallos de servicios externos.
 - [ ] Probar datos válidos e inválidos, bots, límites, errores del proveedor, recepción y respuesta en Gmail.
 - [ ] Conservar Formspree hasta comprobar que el reemplazo funciona; retirarlo después y revisar privacidad y CSP para la integración final.
