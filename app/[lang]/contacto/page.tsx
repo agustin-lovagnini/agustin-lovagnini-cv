@@ -7,6 +7,7 @@ import { createTranslation } from "../../../translations/i18n/createTranslation"
 import { Trans } from "react-i18next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import ContactForm from "../../../components/contact/ContactForm";
 
 // ITEM - Metadatos de Contacto
 export async function generateMetadata({
@@ -201,6 +202,7 @@ export default async function ContactPage({
                             />
                         </p>
                     </form>
+                    <ContactForm />
 
                 </section>
 

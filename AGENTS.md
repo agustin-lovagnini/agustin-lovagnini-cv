@@ -237,7 +237,16 @@ Se permite inspeccionar y leer archivos para comprender el proyecto, sin modific
 
 ## 11. Seguimiento de revisión y publicación
 
-Registro actualizado el 2026-12-01. Priorizar el punto de continuidad siguiente; los registros anteriores conservan su fecha y alcance histórico.
+Registro actualizado el 2026-12-02. Priorizar el punto de continuidad siguiente; los registros anteriores conservan su fecha y alcance histórico.
+
+### Continuidad v2.1.0 — 2 de diciembre de 2026: validación y formulario de prueba
+
+- Rama comprobada: `feature/formulario-backend`, con seguimiento de `origin/feature/formulario-backend`; al iniciar esta actualización había cambios locales en la API, la página de Contacto, traducciones y el nuevo componente de prueba. No se hizo fetch. El propietario autorizó documentar y crear un commit de este avance; no autorizó push, merge ni publicación.
+- `app/api/contacto/route.ts` valida manualmente JSON, objeto no nulo/no array, nombre y correo obligatorios de tipo texto con trim y límites de 100 y 254 caracteres, respectivamente, formato básico del correo, asunto entre las tres opciones reales y mensaje obligatorio de hasta 5000 caracteres tras trim. Responde con los valores normalizados de prueba; no envía correos ni almacena mensajes. La expresión regular es básica, no garantiza existencia ni acepta necesariamente todos los formatos posibles.
+- `components/contact/ContactForm.tsx` es un Client Component experimental mostrado debajo del formulario original. Usa FormData, fetch, comprobación de respuesta, avisos de espera/éxito/error en ES/EN, botón deshabilitado durante la solicitud y `role="status"`; es una prueba, no el formulario definitivo. El formulario original sigue enviando a Formspree. El propietario quiere un efecto visual de botón opacado mientras espera, pero pidió dejarlo para más adelante. Faltan pruebas completas de accesibilidad, idiomas y responsive; no asumirlas por la prueba general.
+- El propietario probó con curl existencia/tipo de correo, formato sin arroba y `.com.ar`, límites de correo 254/255, asunto válido/inválido, mensaje faltante/no texto/vacío y límites 5000/5001, además de una solicitud válida y normalización. También probó el formulario experimental, respuestas de éxito/error y deshabilitación del botón con conexión simulada lenta; inspeccionó el POST en Network. No se acreditan todas las combinaciones ni envíos reales.
+- Aprendizaje: se repasaron HTTP, cliente/servidor, `fetch`, promesas, `.then`, `.catch`, `.finally`, `FormData`, `useState` y tipos de evento React. Se comparó conceptualmente la validación manual con Zod y se explicaron `parse`, `safeParse` y sus variantes async. **Zod no fue instalado ni autorizado todavía**; tampoco se configuraron Resend, Turnstile ni Upstash.
+- Al retomar, leer el código y el plan, continuar paso a paso como mentor: mostrar Express como referencia, Next.js, explicación sencilla de Next y prueba en terminal/navegador cuando corresponda. El propietario escribe y pide revisión tras cada paso. Decidir con él cuándo instalar Zod; conservar Formspree hasta comprobar el reemplazo. Quedan Lighthouse público de escritorio y canónicas/sitemap públicos de V2 por comprobar.
 
 ### Continuidad v2.1.0 — 1 de diciembre de 2026: primer endpoint, traslado a otra PC
 

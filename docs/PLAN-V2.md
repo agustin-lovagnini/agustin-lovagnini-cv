@@ -184,7 +184,17 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 
 ## v2.1.0 — Formulario con backend propio (versión futura)
 
-### Continuidad de aprendizaje — 2026-12-01
+### Continuidad de aprendizaje — 2026-12-02
+
+El endpoint de prueba ahora valida nombre, correo, asunto y mensaje, normaliza espacios exteriores y devuelve datos de prueba. El correo admite hasta 254 caracteres, el nombre hasta 100 y el mensaje hasta 5000; el formato del correo es una comprobación básica y asunto debe coincidir con las opciones del formulario. Se probaron con curl casos válidos e inválidos y los límites de correo 254/255 y mensaje 5000/5001; no asumir cobertura exhaustiva.
+
+Se agregó `components/contact/ContactForm.tsx` como formulario experimental, visible debajo del formulario original. Envía los cuatro campos a la API con FormData y fetch, maneja éxito/error, muestra avisos ES/EN y deshabilita el botón mientras espera. El propietario probó ambos resultados y la deshabilitación con conexión simulada lenta; falta revisión exhaustiva de accesibilidad, idiomas y responsive. Queda pendiente el aspecto opacado del botón, por decisión del propietario. El formulario original conserva Formspree; la API no envía correos ni guarda mensajes.
+
+Se comparó conceptualmente Zod con las validaciones manuales, incluidos `parse`, `safeParse` y versiones async. No se instaló Zod ni se configuraron servicios. Al retomar, revisar código y decidir con el propietario el siguiente paso de Zod antes de instalar; avanzar como mentor en español, con comparación Express/Next, explicación y prueba pertinente. Mantener Formspree hasta comprobar el reemplazo.
+
+El propietario autorizó actualizar el seguimiento y hacer commit de este avance en `feature/formulario-backend`; no autorizó push, merge ni publicación. Consultar Git para conocer el resultado real. Los pendientes de V2 incluyen Lighthouse público de escritorio y comprobación de canónicas/sitemap públicos.
+
+### Registro anterior — 2026-12-01
 
 Etapa iniciada tras publicar V2. Rama `feature/formulario-backend` creada y vinculada al remoto; `develop-v2` retirada localmente y tag `v2.0.0` presente. No recrear develop-v2 ni crear tag v2.1.0 al comenzar. Este punto prevalece sobre pendientes históricos de preparación de ramas.
 

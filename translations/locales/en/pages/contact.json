@@ -14,6 +14,9 @@
     "messageLabel": "Message",
     "messagePlaceholder": "Tell me about your proposal or inquiry...",
     "submit": "Send message",
+    "testProcessing": "Processing test data...",
+    "testSuccess": "The test API received the data.",
+    "testError": "The test data could not be processed.",
     "privacy": "I'll use your name, email address, and message to respond to your inquiry. Your submission is processed by <formspree>Formspree</formspree>. Please don't include passwords or sensitive information. If you prefer not to use this form, you can contact me on <linkedin>LinkedIn</linkedin> or email me directly at <email>agustin.lovagnini.a@gmail.com</email>.",
     "linkedinLabel": "LinkedIn (opens in a new tab)"
   },
