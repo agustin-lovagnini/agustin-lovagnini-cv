@@ -1,3 +1,10 @@
+import * as z from "zod";
+
+const nombreSchema = z.string().trim().min(1).max(100);
+const contactoSchema = z.object({
+    nombre: nombreSchema,
+});
+
 export async function POST(request: Request) {
     let formData: unknown;
 
@@ -23,16 +30,17 @@ export async function POST(request: Request) {
         );
     }
 
-    // ITEM - Comprobar que el nombre exista y sea texto
-    if (!("nombre" in formData) || typeof formData.nombre !== "string") {
+    // ITEM - Validar el nombre usando Zod
+    const resultadoNombre = contactoSchema.safeParse(formData);
+    if (!resultadoNombre.success) {
         return Response.json(
-            { message: "El nombre es obligatorio y debe ser texto" },
+            { message: "El nombre no es válido" },
             { status: 400 },
         );
     }
 
     // ITEM - Comprobar la longitud del nombre sin espacios exteriores
-    const nombre = formData.nombre.trim();
+    const nombre = resultadoNombre.data.nombre;
 
     if (nombre.length === 0 || nombre.length > 100) {
         return Response.json(
