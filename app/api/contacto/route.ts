@@ -1,8 +1,19 @@
 import * as z from "zod";
+import { Resend } from "resend";
 
 const nombreSchema = z.string().trim().min(1).max(100);
+const emailSchema = z.string().trim().min(1).max(254).pipe(z.email());
+const mensajeSchema = z.string().trim().min(1).max(5000);
+const asuntoSchema = z.enum([
+    "oportunidad-laboral",
+    "proyecto-freelance",
+    "otra-consulta",
+]);
 const contactoSchema = z.object({
     nombre: nombreSchema,
+    email: emailSchema,
+    mensaje: mensajeSchema,
+    asunto: asuntoSchema,
 });
 
 export async function POST(request: Request) {
@@ -18,107 +29,60 @@ export async function POST(request: Request) {
         );
     }
 
-    // ITEM - Exigir un objeto que no sea null ni un array
-    if (
-        typeof formData !== "object" ||
-        formData === null ||
-        Array.isArray(formData)
-    ) {
+    const resultadoContacto = contactoSchema.safeParse(formData);
+    if (!resultadoContacto.success) {
+        const errores = z.flattenError(resultadoContacto.error);
+        console.log(errores);
         return Response.json(
-            { message: "Los datos deben ser un objeto JSON" },
+            {
+                message: "Los datos no son válidos",
+                errors: errores,
+            },
             { status: 400 },
         );
     }
 
-    // ITEM - Validar el nombre usando Zod
-    const resultadoNombre = contactoSchema.safeParse(formData);
-    if (!resultadoNombre.success) {
+    const nombre = resultadoContacto.data.nombre;
+    const email = resultadoContacto.data.email;
+    const mensaje = resultadoContacto.data.mensaje;
+    const asunto = resultadoContacto.data.asunto;
+
+    const apiKey = process.env.RESEND_API_KEY;
+
+    if (!apiKey) {
         return Response.json(
-            { message: "El nombre no es válido" },
-            { status: 400 },
+            { message: "El servicio de correo no está configurado" },
+            { status: 500 },
         );
     }
 
-    // ITEM - Comprobar la longitud del nombre sin espacios exteriores
-    const nombre = resultadoNombre.data.nombre;
+    const resend = new Resend(apiKey);
 
-    if (nombre.length === 0 || nombre.length > 100) {
+    const correo = {
+        from: "Portfolio <formulario@contacto.agustinlovagnini.com>",
+        to: "agustin.lovagnini.a@gmail.com",
+        replyTo: email,
+        subject: `Consulta del portfolio: ${asunto}`,
+        text: `Nombre: ${nombre}\nCorreo: ${email}\n\n${mensaje}`,
+    };
+
+    try {
+        const resultadoEnvio = await resend.emails.send(correo);
+
+        if (resultadoEnvio.error) {
+            return Response.json(
+                { message: "No se pudo enviar el correo" },
+                { status: 502 },
+            );
+        }
+
+        return Response.json({
+            message: "La solicitud de envío fue aceptada",
+        });
+    } catch {
         return Response.json(
-            { message: "El nombre debe tener entre 1 y 100 caracteres" },
-            { status: 400 },
+            { message: "No se pudo conectar con el servicio de correo" },
+            { status: 502 },
         );
     }
-
-    // ITEM - Comprobar que el correo exista y sea texto
-    if (!("email" in formData) || typeof formData.email !== "string") {
-        return Response.json(
-            { message: "El correo es obligatorio y debe ser texto" },
-            { status: 400 },
-        );
-    }
-
-    // ITEM - Comprobar la longitud del correo sin espacios exteriores
-    const email = formData.email.trim();
-
-    if (email.length === 0 || email.length > 254) {
-        return Response.json(
-            { message: "El correo debe tener entre 1 y 254 caracteres" },
-            { status: 400 },
-        );
-    }
-
-    // ITEM - Comprobar el formato básico del correo
-    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!formatoEmail.test(email)) {
-        return Response.json(
-            { message: "El correo no tiene un formato válido" },
-            { status: 400 },
-        );
-    }
-
-    // ITEM - Comprobar que el asunto exista y sea texto
-    if (!("asunto" in formData) || typeof formData.asunto !== "string") {
-        return Response.json(
-            { message: "El asunto es obligatorio y debe ser texto" },
-            { status: 400 },
-        );
-    }
-
-    // ITEM - Comprobar que el asunto sea una opción permitida
-    const asuntosPermitidos = [
-        "oportunidad-laboral",
-        "proyecto-freelance",
-        "otra-consulta",
-    ];
-
-    if (!asuntosPermitidos.includes(formData.asunto)) {
-        return Response.json(
-            { message: "El asunto no es válido" },
-            { status: 400 },
-        );
-    }
-
-    // ITEM - Comprobar que el mensaje exista y sea texto
-    if (!("mensaje" in formData) || typeof formData.mensaje !== "string") {
-        return Response.json(
-            { message: "El mensaje es obligatorio y debe ser texto" },
-            { status: 400 },
-        );
-    }
-
-    // ITEM - Comprobar la longitud del mensaje sin espacios exteriores
-    const mensaje = formData.mensaje.trim();
-
-    if (mensaje.length === 0 || mensaje.length > 5000) {
-        return Response.json(
-            { message: "El mensaje debe tener entre 1 y 5000 caracteres" },
-            { status: 400 },
-        );
-    }
-
-    return Response.json({
-        message: "Datos recibidos para la prueba",
-        data: { nombre, email, asunto: formData.asunto, mensaje },
-    });
 }

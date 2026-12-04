@@ -184,7 +184,19 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 
 ## v2.1.0 — Formulario con backend propio (versión futura)
 
-### Continuidad de aprendizaje — 2026-12-02
+### Continuidad de aprendizaje — 2026-12-04: retomar en otra PC
+
+Zod ya valida los cuatro campos; validaciones manuales duplicadas retiradas, lectura JSON con try/catch conservada. Errores agrupados con z.flattenError y enviados al formulario experimental, que los muestra traducidos ES/EN con labels y asociaciones aria. El propietario confirmó errores simultáneos y limpieza al corregir; falta revisión integral de accesibilidad/responsive y pruebas de regresión de límites bajo Zod. El formulario original sigue usando Formspree.
+
+Resend instalado y subdominio contacto.agustinlovagnini.com verificado mediante DNS en Vercel. API configura cliente con process.env.RESEND_API_KEY, remitente de ese subdominio, destinatario fijo en Gmail y replyTo validado. Maneja clave ausente (500) y fallos de envío (502), devuelve éxito sin datos personales. El propietario comprobó un envío REAL recibido en Gmail y el destinatario de Responder. Avisos ES/EN actualizados a sending/sendSuccess/sendError. Cualquier POST válido ahora intenta enviar un correo real; no repetir pruebas de éxito sin avisar.
+
+**Punto exacto:** input oculto _gotcha escrito en ContactForm; falta leerlo de FormData, incluirlo en JSON y comprobarlo en API antes de Resend. Aún no hay protección efectiva por ese campo. Guiar de a un paso, considerando que z.object no conserva claves no declaradas en su resultado. Después continuar Turnstile y límites con Upstash, revisión de privacidad (todavía menciona Formspree en original), integración visual y Preview antes de reemplazar el formulario original. Servicios futuros no configurados.
+
+Requisito: opciones gratuitas, sin activar gastos sin autorización. La clave real solo la gestiona el propietario: NO leer .env.local ni imprimir su contenido; ejemplos con EjApiKey. .env.local ignorado por Git; configurarlo manualmente en la otra PC y más adelante en Vercel, sin NEXT_PUBLIC_. Se explicaron la retención y los límites Free de Resend; no prometer cero almacenamiento ni costos sin revisar límites vigentes.
+
+Traslado: actualizar seguimiento y guiar commit/push solo en feature/formulario-backend; verificar Git para resultado real. Sin merge/publicación/tag nuevo. Controles previos y alcance en AGENTS; no declarar pruebas no realizadas. Mantener enseñanza con comparación Express/Next, propietario programa y Codex revisa.
+
+### Registro anterior — 2026-12-02
 
 El endpoint de prueba ahora valida nombre, correo, asunto y mensaje, normaliza espacios exteriores y devuelve datos de prueba. El correo admite hasta 254 caracteres, el nombre hasta 100 y el mensaje hasta 5000; el formato del correo es una comprobación básica y asunto debe coincidir con las opciones del formulario. Se probaron con curl casos válidos e inválidos y los límites de correo 254/255 y mensaje 5000/5001; no asumir cobertura exhaustiva.
 

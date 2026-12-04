@@ -14,9 +14,15 @@
     "messageLabel": "Message",
     "messagePlaceholder": "Tell me about your proposal or inquiry...",
     "submit": "Send message",
-    "testProcessing": "Processing test data...",
-    "testSuccess": "The test API received the data.",
-    "testError": "The test data could not be processed.",
+    "sending": "Sending message...",
+    "sendSuccess": "Your message was accepted for sending. Thank you for contacting me.",
+    "sendError": "The submission could not be completed. Check the fields or try again.",
+    "validation": {
+      "nombre": "Enter a name between 1 and 100 characters.",
+      "email": "Enter a valid email address of up to 254 characters.",
+      "asunto": "Select one of the available options.",
+      "mensaje": "Enter a message between 1 and 5000 characters."
+    },
     "privacy": "I'll use your name, email address, and message to respond to your inquiry. Your submission is processed by <formspree>Formspree</formspree>. Please don't include passwords or sensitive information. If you prefer not to use this form, you can contact me on <linkedin>LinkedIn</linkedin> or email me directly at <email>agustin.lovagnini.a@gmail.com</email>.",
     "linkedinLabel": "LinkedIn (opens in a new tab)"
   },

@@ -2,15 +2,23 @@
 import { useState, type SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 
+type ErroresCampos = {
+    nombre?: string[];
+    email?: string[];
+    asunto?: string[];
+    mensaje?: string[];
+};
 
 export default function ContactForm() {
     const [aviso, setAviso] = useState("");
+    const [erroresCampos, setErroresCampos] = useState<ErroresCampos>({});
     const [enviando, setEnviando] = useState(false);
     const { t } = useTranslation("common");
 
     function manejarEnvio(evento: SubmitEvent<HTMLFormElement>) {
         evento.preventDefault();
-        setAviso(t("contact.form.testProcessing"));
+        setErroresCampos({});
+        setAviso(t("contact.form.sending"));
         setEnviando(true);
 
         const datos = new FormData(evento.currentTarget);
@@ -30,19 +38,22 @@ export default function ContactForm() {
                 mensaje,
             }),
         })
-            .then((respuesta) => {
+            .then(async (respuesta) => {
+                const contenido = await respuesta.json();
+
                 if (!respuesta.ok) {
+                    setErroresCampos(contenido.errors?.fieldErrors ?? {});
                     throw new Error("La solicitud falló");
                 }
 
-                return respuesta.json();
+                return contenido;
             })
             .then(() => {
-                setAviso(t("contact.form.testSuccess"));
+                setAviso(t("contact.form.sendSuccess"));
             })
             .catch((error) => {
                 console.log("Error:", error.message);
-                setAviso(t("contact.form.testError"));
+                setAviso(t("contact.form.sendError"));
             })
             .finally(() => {
                 setEnviando(false);
@@ -51,14 +62,81 @@ export default function ContactForm() {
 
     return (
         <form onSubmit={manejarEnvio}>
-            <input name="nombre" placeholder={t("contact.form.namePlaceholder")} />
-            <input name="email" type="email" placeholder="tu@email.com" />
-            <select name="asunto" defaultValue="otra-consulta">
+            <input
+                type="text"
+                name="_gotcha"
+                hidden
+                tabIndex={-1}
+                autoComplete="off"
+            />
+            <label htmlFor="prueba-nombre">
+                {t("contact.form.nameLabel")}
+            </label>
+            <input
+                id="prueba-nombre"
+                name="nombre"
+                placeholder={t("contact.form.namePlaceholder")}
+                aria-invalid={Boolean(erroresCampos.nombre?.[0])}
+                aria-describedby={
+                    erroresCampos.nombre?.[0] ? "prueba-nombre-error" : undefined
+                }
+            />
+            {erroresCampos.nombre?.[0] && (
+                <p id="prueba-nombre-error">{t("contact.form.validation.nombre")}</p>
+            )}
+
+            <label htmlFor="prueba-email">
+                {t("contact.form.emailLabel")}
+            </label>
+            <input
+                id="prueba-email"
+                name="email"
+                type="email"
+                placeholder="tu@email.com"
+                aria-invalid={Boolean(erroresCampos.email?.[0])}
+                aria-describedby={
+                    erroresCampos.email?.[0] ? "prueba-email-error" : undefined
+                }
+            />
+            {erroresCampos.email?.[0] && (
+                <p id="prueba-email-error">{t("contact.form.validation.email")}</p>
+            )}
+
+            <label htmlFor="prueba-asunto">
+                {t("contact.form.subjectLabel")}
+            </label>
+            <select
+                id="prueba-asunto"
+                name="asunto"
+                defaultValue="otra-consulta"
+                aria-invalid={Boolean(erroresCampos.asunto?.[0])}
+                aria-describedby={
+                    erroresCampos.asunto?.[0] ? "prueba-asunto-error" : undefined
+                }
+            >
                 <option value="oportunidad-laboral">{t("contact.form.subjectJob")}</option>
                 <option value="proyecto-freelance">{t("contact.form.subjectFreelance")}</option>
                 <option value="otra-consulta">{t("contact.form.subjectOther")}</option>
             </select>
-            <textarea name="mensaje" placeholder={t("contact.form.messagePlaceholder")} />
+            {erroresCampos.asunto?.[0] && (
+                <p id="prueba-asunto-error">{t("contact.form.validation.asunto")}</p>
+            )}
+
+            <label htmlFor="prueba-mensaje">
+                {t("contact.form.messageLabel")}
+            </label>
+            <textarea
+                id="prueba-mensaje"
+                name="mensaje"
+                placeholder={t("contact.form.messagePlaceholder")}
+                aria-invalid={Boolean(erroresCampos.mensaje?.[0])}
+                aria-describedby={
+                    erroresCampos.mensaje?.[0] ? "prueba-mensaje-error" : undefined
+                }
+            />
+            {erroresCampos.mensaje?.[0] && (
+                <p id="prueba-mensaje-error">{t("contact.form.validation.mensaje")}</p>
+            )}
             <button type="submit" disabled={enviando}>{t("contact.form.submit")}</button>
             <p role="status">{aviso}</p>
         </form>
