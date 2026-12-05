@@ -184,7 +184,15 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 
 ## v2.1.0 — Formulario con backend propio (versión futura)
 
-### Continuidad de aprendizaje — 2026-12-04: retomar en otra PC
+### Continuidad de aprendizaje — 2026-12-05: límite global pendiente
+
+El propietario implementó el transporte y rechazo del honeypot, Turnstile con verificación de servidor y reinicio del widget, y un límite experimental Upstash de 3 intentos por IP cada 15 minutos. Probó rechazo 429 y avisos en ES/EN; también confirmó dos envíos reales sin recargar, reintento tras error, navegación, espera de más de cinco minutos y recuperación tras desconexión. Se probó el aviso de indisponibilidad ES/EN con error provocado; la línea temporal ya se quitó. No asumir cobertura exhaustiva ni pruebas finales de producción.
+
+**Próximo paso:** diseñar e implementar el límite general de 80 envíos por día, considerando concurrencia y cuota compartida de Resend. Si Upstash falla o agota su cuota, frenar y mostrar correo/LinkedIn; ante rechazo de Resend mostrar el mismo aviso. Verificar identificación de IP y fallos en Preview; no se publicará ni reemplazará Formspree hasta completar la revisión. Continuar mentoría con explicaciones sencillas, propietario escribe paso a paso.
+
+Upstash Redis Free creado en N. Virginia; dependencias instaladas por el propietario y credenciales locales privadas. Nunca leer `.env.local` ni mostrar secretos. npm indicó una vulnerabilidad baja pendiente de revisión. Falta revisar privacidad, accesibilidad, idiomas, responsive, widget, lint/TypeScript/build, y configurar Vercel para Preview. Planes gratuitos; ningún gasto sin autorización. El propietario solicitó commit local; comprobar Git, sin asumir commit ni autorizar push, merge o publicación.
+
+### Continuidad histórica — 2026-12-04: retomar en otra PC
 
 Zod ya valida los cuatro campos; validaciones manuales duplicadas retiradas, lectura JSON con try/catch conservada. Errores agrupados con z.flattenError y enviados al formulario experimental, que los muestra traducidos ES/EN con labels y asociaciones aria. El propietario confirmó errores simultáneos y limpieza al corregir; falta revisión integral de accesibilidad/responsive y pruebas de regresión de límites bajo Zod. El formulario original sigue usando Formspree.
 
@@ -249,7 +257,7 @@ No se prevé Express, un servidor separado ni una base de datos para mensajes. L
 - [ ] Configurar Resend, verificar el dominio y proteger las claves mediante variables de entorno.
 - [ ] Configurar remitente autorizado, destinatario y `replyTo`; avisar antes de enviar correos reales.
 - [ ] Integrar Cloudflare Turnstile con verificación del token en el backend.
-- [ ] Implementar rate limiting con Upstash Redis; evaluar inicialmente tres envíos cada diez minutos por origen y revisar cómo identificarlo de forma fiable.
+- [ ] Completar rate limiting con Upstash: 3 intentos por IP cada 15 minutos implementado y probado localmente; pendiente límite global de 80 envíos diarios y verificación de IP en Preview.
 - [ ] Revisar tamaño de solicitudes, contenido del mensaje, secretos, errores y fallos de servicios externos.
 - [ ] Probar datos válidos e inválidos, bots, límites, errores del proveedor, recepción y respuesta en Gmail.
 - [ ] Conservar Formspree hasta comprobar que el reemplazo funciona; retirarlo después y revisar privacidad y CSP para la integración final.

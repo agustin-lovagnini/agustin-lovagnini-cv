@@ -17,6 +17,9 @@
     "sending": "Enviando mensaje...",
     "sendSuccess": "Tu mensaje fue aceptado para envío. Gracias por contactarme.",
     "sendError": "No se pudo completar el envío. Revisá los campos o intentá nuevamente.",
+    "rateLimitError": "Hiciste varios intentos. Esperá unos minutos y volvé a intentar.",
+    "serviceUnavailable": "Por el momento no se puede enviar el formulario. Podés contactarme por LinkedIn o escribirme al correo que encontrás en esta página.",
+    "turnstileLoadError": "No se pudo cargar la verificación. Intentá recargar la página.",
     "validation": {
       "nombre": "Ingresá un nombre de entre 1 y 100 caracteres.",
       "email": "Ingresá un correo válido de hasta 254 caracteres.",

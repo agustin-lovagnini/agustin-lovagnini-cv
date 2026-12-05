@@ -17,6 +17,9 @@
     "sending": "Sending message...",
     "sendSuccess": "Your message was accepted for sending. Thank you for contacting me.",
     "sendError": "The submission could not be completed. Check the fields or try again.",
+    "rateLimitError": "You've made several attempts. Please wait a few minutes and try again.",
+    "serviceUnavailable": "The form is temporarily unavailable. You can contact me on LinkedIn or email me using the address on this page.",
+    "turnstileLoadError": "The verification could not be loaded. Try reloading the page.",
     "validation": {
       "nombre": "Enter a name between 1 and 100 characters.",
       "email": "Enter a valid email address of up to 254 characters.",

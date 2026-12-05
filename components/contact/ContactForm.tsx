@@ -1,6 +1,7 @@
 "use client";
-import { useState, type SubmitEvent } from "react";
+import { useState, type SubmitEvent, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import Script from "next/script";
 
 type ErroresCampos = {
     nombre?: string[];
@@ -9,11 +10,26 @@ type ErroresCampos = {
     mensaje?: string[];
 };
 
+declare global {
+    interface Window {
+        turnstile?: Turnstile;
+    }
+}
+
+type Turnstile = {
+    render: (contenedor: HTMLElement, opciones: { sitekey: string }) => string;
+    reset: (widgetId: string) => void;
+};
+
+
 export default function ContactForm() {
     const [aviso, setAviso] = useState("");
     const [erroresCampos, setErroresCampos] = useState<ErroresCampos>({});
     const [enviando, setEnviando] = useState(false);
     const { t } = useTranslation("common");
+    const contenedorTurnstile = useRef<HTMLDivElement>(null);
+    const widgetIdTurnstile = useRef<string | null>(null);
+    const [errorTurnstile, setErrorTurnstile] = useState(false);
 
     function manejarEnvio(evento: SubmitEvent<HTMLFormElement>) {
         evento.preventDefault();
@@ -23,6 +39,10 @@ export default function ContactForm() {
 
         const datos = new FormData(evento.currentTarget);
 
+
+
+        const gotcha = datos.get("_gotcha");
+        const tokenTurnstile = datos.get("cf-turnstile-response");
         const nombre = datos.get("nombre");
         const email = datos.get("email");
         const asunto = datos.get("asunto");
@@ -32,14 +52,24 @@ export default function ContactForm() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
+                gotcha,
                 nombre,
                 email,
                 asunto,
                 mensaje,
+                tokenTurnstile,
             }),
         })
             .then(async (respuesta) => {
                 const contenido = await respuesta.json();
+
+                if (respuesta.status === 429) {
+                    throw new Error("RATE_LIMIT");
+                }
+
+                if (respuesta.status >= 500) {
+                    throw new Error("SERVICE_UNAVAILABLE");
+                }
 
                 if (!respuesta.ok) {
                     setErroresCampos(contenido.errors?.fieldErrors ?? {});
@@ -53,15 +83,48 @@ export default function ContactForm() {
             })
             .catch((error) => {
                 console.log("Error:", error.message);
-                setAviso(t("contact.form.sendError"));
+                if (error.message === "RATE_LIMIT") {
+                    setAviso(t("contact.form.rateLimitError"));
+                } else if (error.message === "SERVICE_UNAVAILABLE") {
+                    setAviso(t("contact.form.serviceUnavailable"));
+                } else {
+                    setAviso(t("contact.form.sendError"));
+                }
             })
             .finally(() => {
                 setEnviando(false);
+                if (window.turnstile && widgetIdTurnstile.current) {
+                    window.turnstile.reset(widgetIdTurnstile.current);
+                }
             });
+    }
+
+    function crearWidgetTurnstile() {
+        if (widgetIdTurnstile.current) {
+            return;
+        }
+
+        const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+        if (!contenedorTurnstile.current) {
+            return;
+        }
+        if (!window.turnstile) {
+            console.error("Turnstile no está disponible en el objeto window.");
+            return;
+        }
+
+        if (!siteKey) {
+            console.error("La clave del sitio Turnstile no está configurada.");
+            return;
+        }
+
+        widgetIdTurnstile.current = window.turnstile.render(contenedorTurnstile.current, { sitekey: siteKey });
     }
 
     return (
         <form onSubmit={manejarEnvio}>
+            <Script onError={() => setErrorTurnstile(true)} onReady={crearWidgetTurnstile} src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" />
             <input
                 type="text"
                 name="_gotcha"
@@ -137,7 +200,17 @@ export default function ContactForm() {
             {erroresCampos.mensaje?.[0] && (
                 <p id="prueba-mensaje-error">{t("contact.form.validation.mensaje")}</p>
             )}
-            <button type="submit" disabled={enviando}>{t("contact.form.submit")}</button>
+
+            <div
+                ref={contenedorTurnstile}
+            />
+            {errorTurnstile && (
+                <p>{t("contact.form.turnstileLoadError")}</p>
+            )}
+
+            <button type="submit" disabled={enviando || errorTurnstile}>
+                {t("contact.form.submit")}
+            </button>
             <p role="status">{aviso}</p>
         </form>
     );
