@@ -12,12 +12,14 @@
     "subjectFreelance": "Proyecto freelance",
     "subjectOther": "Otra consulta",
     "messageLabel": "Mensaje",
+    "maxLengthHint": "Máximo {{max}} caracteres.",
     "messagePlaceholder": "Contame sobre tu propuesta o consulta...",
     "submit": "Enviar mensaje",
     "sending": "Enviando mensaje...",
     "sendSuccess": "Tu mensaje fue aceptado para envío. Gracias por contactarme.",
     "sendError": "No se pudo completar el envío. Revisá los campos o intentá nuevamente.",
     "rateLimitError": "Hiciste varios intentos. Esperá unos minutos y volvé a intentar.",
+    "dailyRateLimitError": "Se alcanzó el límite diario del formulario. Podés contactarme por correo o LinkedIn.",
     "serviceUnavailable": "Por el momento no se puede enviar el formulario. Podés contactarme por LinkedIn o escribirme al correo que encontrás en esta página.",
     "turnstileLoadError": "No se pudo cargar la verificación. Intentá recargar la página.",
     "validation": {
@@ -26,7 +28,7 @@
       "asunto": "Seleccioná una de las opciones disponibles.",
       "mensaje": "Ingresá un mensaje de entre 1 y 5000 caracteres."
     },
-    "privacy": "Usaré tu nombre, correo y mensaje para responder a tu consulta. El envío se procesa mediante <formspree>Formspree</formspree>. No incluyas contraseñas ni información sensible. Si preferís no usar este formulario, podés contactarme por <linkedin>LinkedIn</linkedin> o escribirme directamente a <email>agustin.lovagnini.a@gmail.com</email>.",
+    "privacyBackend": "Usaré tu nombre, correo y mensaje para responder a tu consulta. Resend procesa el envío del correo y Cloudflare Turnstile verifica el formulario. Para limitar intentos, Upstash guarda contadores temporales asociados a un identificador derivado de tu IP mediante una clave secreta. No incluyas contraseñas ni información sensible. También podés contactarme por <linkedin>LinkedIn</linkedin> o escribirme a <email>agustin.lovagnini.a@gmail.com</email>.",
     "linkedinLabel": "LinkedIn (abre en otra pestaña)"
   },
   "availability": {

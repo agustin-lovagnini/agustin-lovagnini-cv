@@ -2,11 +2,19 @@ import * as z from "zod";
 import { Resend } from "resend";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
+import { createHmac } from "node:crypto";
 
 const redis = Redis.fromEnv();
+const MAX_BODY_BYTES = 64 * 1024;
 const limitePorIp = new Ratelimit({
     redis,
     limiter: Ratelimit.slidingWindow(3, "15 m"),
+});
+
+const limiteGlobal = new Ratelimit({
+    redis,
+    limiter: Ratelimit.fixedWindow(80, "1 d"),
+    prefix: "contacto:limite-global",
 });
 
 const nombreSchema = z.string().trim().min(1).max(100);
@@ -26,6 +34,10 @@ const contactoSchema = z.object({
     tokenTurnstile: z.string().min(1),
 });
 
+const respuestaTurnstileSchema = z.object({
+    success: z.boolean(),
+});
+
 export async function POST(request: Request) {
     const ip = request.headers.get("x-forwarded-for");
     if (!ip) {
@@ -34,8 +46,22 @@ export async function POST(request: Request) {
             { status: 503 },
         );
     }
+
+    const secretoLimite = process.env.RATE_LIMIT_SECRET;
+
+    if (!secretoLimite) {
+        return Response.json(
+            { message: "No se pudo verificar el límite de envíos." },
+            { status: 503 },
+        );
+    }
+
     try {
-        const resultadoLimite = await limitePorIp.limit(ip);
+        const identificadorIp = createHmac("sha256", secretoLimite)
+            .update(ip)
+            .digest("hex");
+
+        const resultadoLimite = await limitePorIp.limit(identificadorIp);
 
         if (resultadoLimite.reason === "timeout") {
             return Response.json(
@@ -46,7 +72,11 @@ export async function POST(request: Request) {
 
         if (!resultadoLimite.success) {
             return Response.json(
-                { message: "Hiciste varios intentos. Esperá unos minutos y volvé a intentar." },
+                {
+                    message:
+                        "Hiciste varios intentos. Esperá unos minutos y volvé a intentar.",
+                    code: "IP_RATE_LIMIT"
+                },
                 { status: 429 },
             );
         }
@@ -57,13 +87,42 @@ export async function POST(request: Request) {
         );
     }
 
-
+    if (!request.body) {
+        return Response.json(
+            { message: "La solicitud debe contener datos" },
+            { status: 400 },
+        );
+    }
 
     let formData: unknown;
 
     // ITEM - Leer el JSON y rechazar un cuerpo inválido
     try {
-        formData = await request.json();
+        let bytesRecibidos = 0;
+        const bloques: Uint8Array[] = [];
+        const lector = request.body.getReader();
+
+        while (true) {
+            const { done, value } = await lector.read();
+
+            if (done) break;
+
+            bytesRecibidos += value.byteLength;
+
+            if (bytesRecibidos > MAX_BODY_BYTES) {
+                await lector.cancel();
+
+                return Response.json(
+                    { message: "El contenido enviado es demasiado grande" },
+                    { status: 413 },
+                );
+            }
+
+            bloques.push(value);
+        }
+
+        const contenido = Buffer.concat(bloques).toString("utf8");
+        formData = JSON.parse(contenido);
     } catch {
         return Response.json(
             { message: "El cuerpo debe contener JSON válido" },
@@ -74,7 +133,6 @@ export async function POST(request: Request) {
     const resultadoContacto = contactoSchema.safeParse(formData);
     if (!resultadoContacto.success) {
         const errores = z.flattenError(resultadoContacto.error);
-        console.log(errores);
         return Response.json(
             {
                 message: "Los datos no son válidos",
@@ -111,11 +169,30 @@ export async function POST(request: Request) {
             {
                 method: "POST",
                 body: datosTurnstile,
+                signal: AbortSignal.timeout(10_000),
             },
         );
+
+        if (!respuestaTurnstile.ok) {
+            return Response.json(
+                { message: "El servicio de verificación no está disponible" },
+                { status: 502 },
+            );
+        }
+
         const resultadoTurnstile = await respuestaTurnstile.json();
 
-        if (!resultadoTurnstile.success) {
+        const validacionTurnstile =
+            respuestaTurnstileSchema.safeParse(resultadoTurnstile);
+
+        if (!validacionTurnstile.success) {
+            return Response.json(
+                { message: "El servicio de verificación devolvió una respuesta inválida" },
+                { status: 502 },
+            );
+        }
+
+        if (!validacionTurnstile.data.success) {
             return Response.json(
                 { message: "No se pudo verificar el formulario" },
                 { status: 400 },
@@ -138,6 +215,28 @@ export async function POST(request: Request) {
         return Response.json(
             { message: "El servicio de correo no está configurado" },
             { status: 500 },
+        );
+    }
+
+    try {
+        const resultadoGlobal = await limiteGlobal.limit("todos");
+        if (resultadoGlobal.reason === "timeout") {
+            return Response.json(
+                { message: "No se pudo verificar el límite de envíos." },
+                { status: 503 },
+            );
+        }
+
+        if (!resultadoGlobal.success) {
+            return Response.json(
+                { message: "Se alcanzó el límite de envíos diarios.", code: "DAILY_RATE_LIMIT" },
+                { status: 429 },
+            );
+        }
+    } catch {
+        return Response.json(
+            { message: "No se pudo verificar el límite de envíos." },
+            { status: 503 },
         );
     }
 

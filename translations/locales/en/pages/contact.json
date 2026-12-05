@@ -12,12 +12,14 @@
     "subjectFreelance": "Freelance project",
     "subjectOther": "Other inquiry",
     "messageLabel": "Message",
+    "maxLengthHint": "Maximum {{max}} characters.",
     "messagePlaceholder": "Tell me about your proposal or inquiry...",
     "submit": "Send message",
     "sending": "Sending message...",
     "sendSuccess": "Your message was accepted for sending. Thank you for contacting me.",
     "sendError": "The submission could not be completed. Check the fields or try again.",
     "rateLimitError": "You've made several attempts. Please wait a few minutes and try again.",
+    "dailyRateLimitError": "The form has reached its daily limit. You can contact me by email or LinkedIn.",
     "serviceUnavailable": "The form is temporarily unavailable. You can contact me on LinkedIn or email me using the address on this page.",
     "turnstileLoadError": "The verification could not be loaded. Try reloading the page.",
     "validation": {
@@ -26,7 +28,7 @@
       "asunto": "Select one of the available options.",
       "mensaje": "Enter a message between 1 and 5000 characters."
     },
-    "privacy": "I'll use your name, email address, and message to respond to your inquiry. Your submission is processed by <formspree>Formspree</formspree>. Please don't include passwords or sensitive information. If you prefer not to use this form, you can contact me on <linkedin>LinkedIn</linkedin> or email me directly at <email>agustin.lovagnini.a@gmail.com</email>.",
+    "privacyBackend": "I'll use your name, email address and message to respond to your inquiry. Resend processes email delivery and Cloudflare Turnstile verifies the form. To limit attempts, Upstash stores temporary counters associated with an identifier derived from your IP using a secret key. Please don't include passwords or sensitive information. You can also contact me on <linkedin>LinkedIn</linkedin> or email <email>agustin.lovagnini.a@gmail.com</email>.",
     "linkedinLabel": "LinkedIn (opens in a new tab)"
   },
   "availability": {

@@ -184,7 +184,39 @@ Controles del avance antes del commit autorizado: TypeScript pasó (`npx.cmd tsc
 
 ## v2.1.0 — Formulario con backend propio (versión futura)
 
-### Continuidad de aprendizaje — 2026-12-05: límite global pendiente
+### Continuidad de aprendizaje — 2026-12-05: formulario único integrado y prueba móvil pendiente
+
+Este registro prevalece sobre los anteriores. Formulario nuevo integrado visualmente en feature/formulario-backend: retirado formulario original de la página, conservados título/tarjeta, eliminado aviso viejo de traducciones y permiso Formspree en form-action. No implica despliegue ni eliminación del servicio externo. Documentación histórica de Formspree debe reconciliarse antes de publicación.
+
+- Campos con estilo aprobado, ayudas de máximos traducidas (nombre 100, correo 254, mensaje 5.000) y aria-describedby a ayuda/error; asunto inicial vacío obligatorio; botón dorado con estado de espera y aviso accesible. Nuevo texto privacyBackend con Trans/enlaces y explicación de servicios. Propietario confirmó aviso traducido, enlaces y foco.
+- TypeScript, ESLint app/components y build posteriores a integración aportados correctos; 20 páginas y API dinámica. diff --check limpio. Capturas móviles disponibles, sin atribuir verificación exhaustiva de 320 px, ambos idiomas, teclado ni envío posterior a integración.
+- **Retomar aquí:** Turnstile en celular por IP LAN devuelve 110200 (hostname no autorizado), incluso Chrome directo. La web sí carga con --hostname 0.0.0.0; localhost usa otra dirección. Propuesto usar temporalmente en entorno local la pareja oficial de claves de prueba Always passes para continuar revisión móvil; el propietario aún NO confirmó cambios. Debe conservar claves reales en privado, reiniciar Next y luego probar widget real con hostname autorizado en Preview. Nunca leer .env.local. Test keys no comprueban bots y no deben usarse en producción; Resend sigue enviando correos reales si se completa el recorrido.
+- Pendientes: revisión móvil/idiomas/teclado y estados, Preview con IP confiable y dominios/variables correctos, cuotas gratuitas compartidas y dependencias; no merge a main, publicación ni tag autorizados. Propietario pidió seguimiento y comandos para guardar/subir personalmente; comprobar resultado de Git al retomar, no asumir commit/push.
+
+### Continuidad histórica — 2026-12-05: backend revisado e integración visual siguiente
+
+Este registro prevalece sobre los anteriores. Actualización documental autorizada, sin commit/push/publicación. La rama continúa siendo feature/formulario-backend; el propietario programa con orientación paso a paso.
+
+- Lectura del cuerpo por bloques con máximo 65.536 bytes, cancelación/413 al superarlo y JSON.parse antes de Zod. Pruebas aportadas: contenido de 70.000 letras -> 413; JSON mal escrito -> 400 de lectura; JSON {} -> 400 de campos. Es un límite del contenido acumulado en la aplicación, no protección exhaustiva de recursos o transporte.
+- Consulta Turnstile con timeout 10 s, control HTTP y esquema Zod de success booleano. Simulaciones HTTP fallida y success como texto mostraron respuesta específica de indisponibilidad. Cancelación inmediata con AbortSignal.abort produjo 502 de conexión; no se midió vencimiento real de diez segundos. Todos los bloques simulados retirados; fetch/timeout reales restaurados. Rechazo de Resend simulado mostró aviso ES, sin confirmación aportada de respuesta HTTP de ese intento; llamada real restaurada.
+- Cambio ES/EN y recarga en ambos idiomas confirmados por el propietario sin reproducir hidratación; causa anterior no diagnosticada ni corregida por código.
+- TypeScript y ESLint de API/ContactForm aportados correctos tras validación de Turnstile; diff --check limpio en última inspección. Build posterior aportado correcto: 20 páginas y API dinámica. No acreditar pruebas de Preview ni auditoría completa.
+
+**Próximo paso:** integrar ContactForm al diseño existente, conservando Formspree hasta comprobar el reemplazo. Mostrar límites (nombre 100, correo 254, mensaje 5.000), agregar atributos de controles y mantener asunto como selector de tres opciones. Revisar ES/EN, teclado/foco, mensajes accesibles, móvil, estado de envío, widget y privacidad antes de retirar formulario viejo. Después Preview (variables privadas, Turnstile, confianza en IP, envío/errores reales), dependencias, cuotas compartidas y revisión final. No leer secretos ni enviar correos sin avisar; no publicar ni activar gastos.
+
+### Continuidad histórica — 2026-12-05: HMAC y límite global implementados
+
+Este registro prevalece sobre la continuidad histórica siguiente. La rama sigue siendo `feature/formulario-backend`. Actualización documental autorizada; no se autorizó ni realizó commit, push, merge, tag o publicación en este paso.
+
+- **Privacidad del contador por IP:** HMAC SHA-256 con `RATE_LIMIT_SECRET`; Redis recibe la huella como identificador, no la IP directa. Ausencia del secreto devuelve 503. El servidor sigue recibiendo la IP; queda pendiente verificar cabeceras confiables en Preview y revisar privacidad/retención. Nunca leer `.env.local` ni imprimir claves, IP o huellas.
+- **Límite compartido:** `fixedWindow(80, "1 d")`, prefix `contacto:limite-global`, identificador `todos`, después de validaciones/Turnstile y comprobación de clave de correo, antes de Resend. Reinicio 00:00 UTC (21:00 en Argentina), no según la ubicación del visitante. Cuenta reservas de intento incluso si Resend falla después. Timeout/excepción devuelve 503 y frena; agotamiento devuelve 429. Revisar cuotas diarias/mensuales compartidas del proveedor; esta protección sola no las garantiza.
+- **Avisos:** códigos `IP_RATE_LIMIT` y `DAILY_RATE_LIMIT` distinguidos en API/ContactForm; traducción diaria ES/EN agregada. Quitados los console.log temporales de errores de validación y frontend.
+- **Pruebas aportadas por el propietario:** HMAC con tres solicitudes inválidas permitidas (400) y cuarta limitada (429); contador Redis aislado de límite 2 con true/true/false; otro de límite 1 con dos consultas concurrentes y true/false. No enviaron correos ni usaron el contador real de 80. Aviso diario simulado confirmado en ES/EN y fallo global simulado con 503/alternativa de contacto en ES. Respuestas y throw temporales eliminados e inspeccionados. No atribuir pruebas integrales del límite real de 80, reinicio diario, cuota mensual ni caída real de Upstash.
+- **Controles finales locales aportados:** TypeScript, ESLint de API/ContactForm, diff --check y build correctos; 20 páginas y API dinámica incluidas. npm ci restauró dependencias en esta PC; no se leyeron variables privadas. Auditoría consultada: 7 avisos bajos relacionados con minimatch/typescript-eslint; no se aplicaron correcciones automáticas.
+
+**Retomar:** diagnosticar hidratación de idiomas observada al alternar ES/EN (html lang y textos del Header). Carga directa en inglés permitió la prueba del aviso, pero no demuestra corrección; traducción automática/extensiones no confirmadas como causa. Continuar manejo de rechazo de Resend/fallos de servicios, revisión del widget, límites/cuotas y Preview (confianza de IP, variables, consumo). Revisar privacidad, accesibilidad, responsive y tamaño de solicitudes antes de integrar visualmente y reemplazar Formspree. El formulario experimental puede mandar correos reales: avisar antes de probar. Mantener mentoría paso a paso, sin publicar ni activar gastos.
+
+### Continuidad histórica — 2026-12-05: límite global pendiente
 
 El propietario implementó el transporte y rechazo del honeypot, Turnstile con verificación de servidor y reinicio del widget, y un límite experimental Upstash de 3 intentos por IP cada 15 minutos. Probó rechazo 429 y avisos en ES/EN; también confirmó dos envíos reales sin recargar, reintento tras error, navegación, espera de más de cinco minutos y recuperación tras desconexión. Se probó el aviso de indisponibilidad ES/EN con error provocado; la línea temporal ya se quitó. No asumir cobertura exhaustiva ni pruebas finales de producción.
 
@@ -257,7 +289,7 @@ No se prevé Express, un servidor separado ni una base de datos para mensajes. L
 - [ ] Configurar Resend, verificar el dominio y proteger las claves mediante variables de entorno.
 - [ ] Configurar remitente autorizado, destinatario y `replyTo`; avisar antes de enviar correos reales.
 - [ ] Integrar Cloudflare Turnstile con verificación del token en el backend.
-- [ ] Completar rate limiting con Upstash: 3 intentos por IP cada 15 minutos implementado y probado localmente; pendiente límite global de 80 envíos diarios y verificación de IP en Preview.
+- [ ] Completar rate limiting con Upstash: implementados 3 intentos por IP cada 15 minutos con HMAC y 80 intentos globales por día UTC. Pruebas locales y aisladas registradas arriba; pendientes verificación de IP en Preview, reinicio, integración y cuotas compartidas del proveedor.
 - [ ] Revisar tamaño de solicitudes, contenido del mensaje, secretos, errores y fallos de servicios externos.
 - [ ] Probar datos válidos e inválidos, bots, límites, errores del proveedor, recepción y respuesta en Gmail.
 - [ ] Conservar Formspree hasta comprobar que el reemplazo funciona; retirarlo después y revisar privacidad y CSP para la integración final.
