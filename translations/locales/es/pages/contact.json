@@ -18,6 +18,7 @@
     "sending": "Enviando mensaje...",
     "sendSuccess": "Tu mensaje fue aceptado para envío. Gracias por contactarme.",
     "sendError": "No se pudo completar el envío. Revisá los campos o intentá nuevamente.",
+    "sendUnconfirmed": "No pudimos confirmar el envío. Es posible que el correo se haya enviado. Esperá unos minutos antes de volver a intentarlo.",
     "rateLimitError": "Hiciste varios intentos. Esperá unos minutos y volvé a intentar.",
     "dailyRateLimitError": "Se alcanzó el límite diario del formulario. Podés contactarme por correo o LinkedIn.",
     "serviceUnavailable": "Por el momento no se puede enviar el formulario. Podés contactarme por LinkedIn o escribirme al correo que encontrás en esta página.",

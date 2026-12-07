@@ -18,6 +18,7 @@
     "sending": "Sending message...",
     "sendSuccess": "Your message was accepted for sending. Thank you for contacting me.",
     "sendError": "The submission could not be completed. Check the fields or try again.",
+    "sendUnconfirmed": "We couldn't confirm your submission. The email may have been sent. Please wait a few minutes before trying again.",
     "rateLimitError": "You've made several attempts. Please wait a few minutes and try again.",
     "dailyRateLimitError": "The form has reached its daily limit. You can contact me by email or LinkedIn.",
     "serviceUnavailable": "The form is temporarily unavailable. You can contact me on LinkedIn or email me using the address on this page.",

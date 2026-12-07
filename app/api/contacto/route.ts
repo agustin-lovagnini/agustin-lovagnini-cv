@@ -31,14 +31,43 @@ const contactoSchema = z.object({
     mensaje: mensajeSchema,
     asunto: asuntoSchema,
     gotcha: z.string(),
-    tokenTurnstile: z.string().min(1),
+    tokenTurnstile: z.string().min(1).max(2048),
 });
 
 const respuestaTurnstileSchema = z.object({
     success: z.boolean(),
+    hostname: z.string().optional(),
 });
 
 export async function POST(request: Request) {
+    const origen = request.headers.get("origin");
+    const origenPermitido = process.env.CONTACT_ALLOWED_ORIGIN;
+
+    if (!origenPermitido) {
+        return Response.json(
+            { message: "El formulario no está disponible por el momento" },
+            { status: 503 },
+        );
+    }
+
+    if (origen !== origenPermitido) {
+        return Response.json(
+            { message: "Origen no permitido" },
+            { status: 403 },
+        );
+    }
+
+    const tipoContenido = request.headers.get("content-type");
+    const esJson =
+        tipoContenido?.split(";")[0].trim().toLowerCase() === "application/json";
+
+    if (!esJson) {
+        return Response.json(
+            { message: "El contenido debe enviarse como JSON" },
+            { status: 415 },
+        );
+    }
+
     const ip = request.headers.get("x-forwarded-for");
     if (!ip) {
         return Response.json(
@@ -150,13 +179,19 @@ export async function POST(request: Request) {
     }
 
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+    const hostsPermitidos = process.env.TURNSTILE_ALLOWED_HOSTNAMES;
 
-    if (!turnstileSecret) {
+    if (!turnstileSecret || !hostsPermitidos?.trim()) {
         return Response.json(
             { message: "La verificación no está configurada" },
             { status: 500 },
         );
     }
+
+    const listaHostsPermitidos = hostsPermitidos
+        .split(",")
+        .map((host) => host.trim().toLowerCase())
+        .filter(Boolean);
 
     const tokenValidationTurnstile = resultadoContacto.data.tokenTurnstile;
     const datosTurnstile = new FormData();
@@ -193,6 +228,15 @@ export async function POST(request: Request) {
         }
 
         if (!validacionTurnstile.data.success) {
+            return Response.json(
+                { message: "No se pudo verificar el formulario" },
+                { status: 400 },
+            );
+        }
+
+        const hostname = validacionTurnstile.data.hostname?.toLowerCase();
+
+        if (!hostname || !listaHostsPermitidos.includes(hostname)) {
             return Response.json(
                 { message: "No se pudo verificar el formulario" },
                 { status: 400 },
@@ -251,11 +295,16 @@ export async function POST(request: Request) {
     };
 
     try {
-        const resultadoEnvio = await resend.emails.send(correo);
+        const resultadoEnvio = await resend.emails.send(correo, {
+            signal: AbortSignal.timeout(10_000),
+        });
 
         if (resultadoEnvio.error) {
             return Response.json(
-                { message: "No se pudo enviar el correo" },
+                {
+                    message: "No pudimos confirmar el envío del correo",
+                    code: "EMAIL_SEND_UNCONFIRMED",
+                },
                 { status: 502 },
             );
         }
@@ -265,7 +314,10 @@ export async function POST(request: Request) {
         });
     } catch {
         return Response.json(
-            { message: "No se pudo conectar con el servicio de correo" },
+            {
+                message: "No pudimos confirmar el envío del correo",
+                code: "EMAIL_SEND_UNCONFIRMED",
+            },
             { status: 502 },
         );
     }

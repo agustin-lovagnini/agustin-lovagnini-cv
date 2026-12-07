@@ -24,6 +24,7 @@ type Turnstile = {
 
 export default function ContactForm() {
     const [aviso, setAviso] = useState("");
+    const [tipoAviso, setTipoAviso] = useState<"neutral" | "exito" | "error">("neutral");
     const [erroresCampos, setErroresCampos] = useState<ErroresCampos>({});
     const [enviando, setEnviando] = useState(false);
     const { t } = useTranslation("common");
@@ -35,6 +36,7 @@ export default function ContactForm() {
         evento.preventDefault();
         setErroresCampos({});
         setAviso(t("contact.form.sending"));
+        setTipoAviso("neutral");
         setEnviando(true);
 
         const datos = new FormData(evento.currentTarget);
@@ -71,6 +73,10 @@ export default function ContactForm() {
                     throw new Error("RATE_LIMIT");
                 }
 
+                if (contenido.code === "EMAIL_SEND_UNCONFIRMED") {
+                    throw new Error("EMAIL_SEND_UNCONFIRMED");
+                }
+
                 if (respuesta.status >= 500) {
                     throw new Error("SERVICE_UNAVAILABLE");
                 }
@@ -83,13 +89,17 @@ export default function ContactForm() {
                 return contenido;
             })
             .then(() => {
+                setTipoAviso("exito");
                 setAviso(t("contact.form.sendSuccess"));
             })
             .catch((error) => {
+                setTipoAviso("error");
                 if (error.message === "DAILY_RATE_LIMIT") {
                     setAviso(t("contact.form.dailyRateLimitError"));
                 } else if (error.message === "RATE_LIMIT") {
                     setAviso(t("contact.form.rateLimitError"));
+                } else if (error.message === "EMAIL_SEND_UNCONFIRMED") {
+                    setAviso(t("contact.form.sendUnconfirmed"));
                 } else if (error.message === "SERVICE_UNAVAILABLE") {
                     setAviso(t("contact.form.serviceUnavailable"));
                 } else {
@@ -273,7 +283,17 @@ export default function ContactForm() {
                     ? t("contact.form.sending")
                     : t("contact.form.submit")}
             </button>
-            <p role="status" className="text-sm leading-relaxed text-gold-light">{aviso}</p>
+            <p
+                role="status"
+                className={`text-sm leading-relaxed ${tipoAviso === "exito"
+                    ? "text-green-400"
+                    : tipoAviso === "error"
+                        ? "text-red-400"
+                        : "text-gold-light"
+                    }`}
+            >
+                {aviso}
+            </p>
             <p className="border-t border-outline pt-4 text-sm leading-relaxed text-muted">
                 <Trans
                     ns="common"
