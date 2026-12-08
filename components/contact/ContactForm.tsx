@@ -63,7 +63,15 @@ export default function ContactForm() {
             }),
         })
             .then(async (respuesta) => {
-                const contenido = await respuesta.json();
+                const contenido = await respuesta.json().catch(() => null);
+
+                if (contenido === null) {
+                    if (respuesta.status >= 500) {
+                        throw new Error("EMAIL_SEND_UNCONFIRMED");
+                    }
+
+                    throw new Error("La respuesta no contiene JSON válido");
+                }
 
                 if (respuesta.status === 429) {
                     if (contenido.code === "DAILY_RATE_LIMIT") {

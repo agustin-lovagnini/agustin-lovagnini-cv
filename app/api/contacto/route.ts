@@ -4,18 +4,27 @@ import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 import { createHmac } from "node:crypto";
 
-const redis = Redis.fromEnv();
 const MAX_BODY_BYTES = 64 * 1024;
-const limitePorIp = new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(3, "15 m"),
-});
 
-const limiteGlobal = new Ratelimit({
-    redis,
-    limiter: Ratelimit.fixedWindow(80, "1 d"),
-    prefix: "contacto:limite-global",
-});
+const limitadores = (() => {
+    try {
+        const redis = Redis.fromEnv();
+
+        return {
+            porIp: new Ratelimit({
+                redis,
+                limiter: Ratelimit.slidingWindow(3, "15 m"),
+            }),
+            global: new Ratelimit({
+                redis,
+                limiter: Ratelimit.fixedWindow(80, "1 d"),
+                prefix: "contacto:limite-global",
+            }),
+        };
+    } catch {
+        return null;
+    }
+})();
 
 const nombreSchema = z.string().trim().min(1).max(100);
 const emailSchema = z.string().trim().min(1).max(254).pipe(z.email());
@@ -51,10 +60,7 @@ export async function POST(request: Request) {
     }
 
     if (origen !== origenPermitido) {
-        return Response.json(
-            { message: "Origen no permitido" },
-            { status: 403 },
-        );
+        return Response.json({ message: "Origen no permitido" }, { status: 403 });
     }
 
     const tipoContenido = request.headers.get("content-type");
@@ -65,6 +71,13 @@ export async function POST(request: Request) {
         return Response.json(
             { message: "El contenido debe enviarse como JSON" },
             { status: 415 },
+        );
+    }
+
+    if (!limitadores) {
+        return Response.json(
+            { message: "No se pudo verificar el límite de envíos." },
+            { status: 503 },
         );
     }
 
@@ -90,7 +103,7 @@ export async function POST(request: Request) {
             .update(ip)
             .digest("hex");
 
-        const resultadoLimite = await limitePorIp.limit(identificadorIp);
+        const resultadoLimite = await limitadores.porIp.limit(identificadorIp);
 
         if (resultadoLimite.reason === "timeout") {
             return Response.json(
@@ -104,7 +117,7 @@ export async function POST(request: Request) {
                 {
                     message:
                         "Hiciste varios intentos. Esperá unos minutos y volvé a intentar.",
-                    code: "IP_RATE_LIMIT"
+                    code: "IP_RATE_LIMIT",
                 },
                 { status: 429 },
             );
@@ -222,7 +235,10 @@ export async function POST(request: Request) {
 
         if (!validacionTurnstile.success) {
             return Response.json(
-                { message: "El servicio de verificación devolvió una respuesta inválida" },
+                {
+                    message:
+                        "El servicio de verificación devolvió una respuesta inválida",
+                },
                 { status: 502 },
             );
         }
@@ -263,7 +279,7 @@ export async function POST(request: Request) {
     }
 
     try {
-        const resultadoGlobal = await limiteGlobal.limit("todos");
+        const resultadoGlobal = await limitadores.global.limit("todos");
         if (resultadoGlobal.reason === "timeout") {
             return Response.json(
                 { message: "No se pudo verificar el límite de envíos." },
@@ -273,7 +289,10 @@ export async function POST(request: Request) {
 
         if (!resultadoGlobal.success) {
             return Response.json(
-                { message: "Se alcanzó el límite de envíos diarios.", code: "DAILY_RATE_LIMIT" },
+                {
+                    message: "Se alcanzó el límite de envíos diarios.",
+                    code: "DAILY_RATE_LIMIT",
+                },
                 { status: 429 },
             );
         }
