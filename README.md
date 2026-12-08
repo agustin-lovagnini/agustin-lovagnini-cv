@@ -8,7 +8,7 @@ Desarrollado con Next.js, React, TypeScript y Tailwind CSS, está disponible en 
 
 [Ver portfolio](https://agustinlovagnini.com/) · [Capturas](#capturas) · [Instalación](#instalación-local) · [Contacto](#contacto)
 
-> **Estado:** la versión pública es V2. Esta rama incorpora un formulario con API propia para v2.1.0, actualmente en desarrollo y pruebas. El sitio publicado continúa utilizando Formspree hasta que se publique el reemplazo.
+> **Estado:** v2.1.0 publicada con formulario de contacto y API propia. El envío y la recepción se comprobaron en el sitio público.
 
 ## Funcionalidades
 
@@ -20,11 +20,11 @@ Desarrollado con Next.js, React, TypeScript y Tailwind CSS, está disponible en 
 - Diseño responsive, navegación por teclado y soporte para movimiento reducido.
 - Metadatos por página y portada para compartir en redes.
 
-En esta rama, el formulario utiliza una API de Next.js con validación de datos, verificación mediante Cloudflare Turnstile, límites de solicitudes con Upstash Redis y envío de correo mediante Resend.
+El formulario utiliza una API de Next.js con validación de datos, verificación mediante Cloudflare Turnstile, límites de solicitudes con Upstash Redis y envío de correo mediante Resend.
 
 ## Capturas
 
-Capturas del rediseño V2 en español. La página de Contacto puede diferir del formulario en desarrollo de esta rama.
+Capturas del rediseño V2 en español, anteriores a la incorporación del formulario actual.
 
 ### Escritorio
 
@@ -57,7 +57,7 @@ Capturas del rediseño V2 en español. La página de Contacto puede diferir del 
 | i18next y react-i18next | Contenido en español e inglés. |
 | Embla Carousel | Carrusel de proyectos. |
 | Zod | Validación de los datos del formulario. |
-| Resend, Cloudflare Turnstile y Upstash | Envío de correo, verificación y límites de solicitudes en la rama de desarrollo. |
+| Resend, Cloudflare Turnstile y Upstash | Envío de correo, verificación y límites de solicitudes. |
 
 ## Instalación local
 
@@ -72,7 +72,7 @@ npm run dev
 
 Abrí [http://localhost:3000](http://localhost:3000). Para detener el servidor, presioná `Ctrl + C`. En Windows, si PowerShell bloquea `npm.ps1`, usá `npm.cmd ci` y `npm.cmd run dev`.
 
-El formulario de esta rama necesita configuración local de los servicios de correo, Turnstile y Redis. Las credenciales se mantienen en variables de entorno locales y no se incluyen en el repositorio. `SITE_URL` permite configurar la URL pública utilizada en los metadatos; en desarrollo usa `http://localhost:3000` como respaldo.
+El formulario necesita configuración local de los servicios de correo, Turnstile y Redis. Las credenciales se mantienen en variables de entorno locales y no se incluyen en el repositorio. `SITE_URL` permite configurar la URL pública utilizada en los metadatos; en desarrollo usa `http://localhost:3000` como respaldo.
 
 | Comando | Función |
 | --- | --- |

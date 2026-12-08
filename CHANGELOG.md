@@ -25,17 +25,18 @@ Rediseño e idiomas integrados en `main` y desplegados en Vercel en https://agus
 - Adaptación de los metadatos de las cuatro páginas y sus alternativas por idioma.
 - Selector ES / EN en el encabezado, preferencia manual mediante cookie y redirección inicial según preferencia o idioma del navegador.
 
-## v2.1.0 — En preparación
+## v2.1.0 — Publicada
 
-Formulario propio implementado en `feature/formulario-backend` y probado en Preview. La publicación en producción y el tag de esta versión están pendientes; el sitio público continúa utilizando Formspree.
+Formulario propio integrado en `main` y desplegado en producción. El tag de esta versión está pendiente.
 
 - API `POST /api/contacto` con Next.js y TypeScript, conectada al formulario mediante `fetch()` y avisos en español e inglés.
 - Validación con Zod, comprobación de origen y tipo de contenido, límite de tamaño de solicitud y campo honeypot.
 - Verificación de Cloudflare Turnstile desde el servidor y límites de solicitudes con Upstash Redis. Los mensajes no se almacenan en Redis.
 - Envío mediante Resend y aviso específico cuando no se puede confirmar el resultado.
 - Manejo de errores en la inicialización de los limitadores y de respuestas inesperadas sin JSON.
-- Formspree retirado del formulario en esta rama; el reemplazo todavía no se publicó en producción.
+- Formspree reemplazado por el formulario propio en el sitio público.
 - Pruebas manuales en Preview de envío y recepción, límite por IP y rechazo de tokens inventados, vencidos y reutilizados. Los casos de fallo de servicios se probaron mediante simulaciones locales, con el alcance de cada prueba.
+- En producción se comprobó un envío real en español y su recepción en Gmail; SPF, DKIM y DMARC dieron `pass` para ese correo.
 - TypeScript, ESLint de los archivos modificados y build correctos después de los últimos ajustes del formulario.
 
 ## v1.0.0

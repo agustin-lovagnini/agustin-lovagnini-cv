@@ -285,7 +285,7 @@ export default function ContactForm() {
             <button
                 type="submit"
                 disabled={enviando || errorTurnstile}
-                className="action-button action-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+                className="action-button action-primary w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
             >
                 {enviando
                     ? t("contact.form.sending")
