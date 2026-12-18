@@ -170,7 +170,16 @@ export default function ProjectMarquee({
                                 key={project.id}
                                 className="w-72 shrink-0"
                             >
-                                <article className="flex h-full flex-col rounded-xl border border-outline bg-surface p-3">
+                                <article className="relative flex h-full flex-col rounded-xl border border-gold/30 bg-surface p-3">
+                                    {/* NOTE - Extiende la demo a toda la tarjeta; el botón conserva el acceso por teclado. */}
+                                    <a
+                                        href={project.demoUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="absolute inset-0 z-10 rounded-xl"
+                                        tabIndex={-1}
+                                        aria-hidden="true"
+                                    />
                                     <div className="mb-3 aspect-[600/233] overflow-hidden rounded-lg border border-outline">
                                         <Image
                                             src={project.image}
@@ -198,7 +207,7 @@ export default function ProjectMarquee({
                                             href={project.demoUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="action-button action-primary px-3 text-sm lg:text-sm"
+                                            className="action-button action-primary relative z-20 px-3 text-sm lg:text-sm"
                                             aria-label={t("projectCard.viewPageLabel", { title })}
                                         >
                                             {t("projectCard.viewPage")}
@@ -208,7 +217,7 @@ export default function ProjectMarquee({
                                             href={project.repoUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="action-button border-muted bg-background px-3 text-sm text-foreground hover:border-gold hover:text-gold-light lg:text-sm"
+                                            className="action-button relative z-20 border-muted bg-background px-3 text-sm text-foreground hover:border-gold hover:text-gold-light lg:text-sm"
                                             aria-label={t("projectCard.repositoryLabel", { title })}
                                         >
                                             <FaGithub size={22} aria-hidden="true" />

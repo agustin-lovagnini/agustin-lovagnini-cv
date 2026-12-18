@@ -150,7 +150,7 @@ export default async function ProjectsPage({
             <hr className="section-divider my-3" />
 
             {/* SECTION - Llamada a la acción */}
-            <section aria-labelledby="llamado-accion" className="w-full rounded-xl border border-outline bg-surface p-5 md:p-6">
+            <section aria-labelledby="llamado-accion" className="w-full rounded-xl border border-gold/30 bg-surface p-5 md:p-6">
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
                         

@@ -12,7 +12,7 @@ export default function TechnologiesMarquee() {
     return (
         <div className="flex flex-col gap-3">
             <div
-                className="marquee overflow-hidden rounded-xl border border-outline bg-surface px-4 py-5"
+                className="marquee overflow-hidden rounded-xl border border-gold/30 bg-surface px-4 py-5"
                 data-paused={isPaused}
             >
                 {/* ITEM - Pista de desplazamiento continuo */}

@@ -28,9 +28,9 @@ export default function FeaturedProjectCard({
 
     return (
         <article
-            className={`grid grid-cols-1 rounded-xl border border-gold/30 bg-outline ${compact
-                ? "relative grid-rows-[auto_1fr] overflow-hidden"
-                : "group items-center gap-6 p-4 md:p-6 lg:grid-cols-2 lg:gap-10"
+            className={`relative grid grid-cols-1 rounded-xl border bg-outline ${compact
+                ? "grid-rows-[auto_1fr] overflow-hidden border-transparent"
+                : "group items-center gap-6 border-gold/30 p-4 md:p-6 lg:grid-cols-2 lg:gap-10"
                 }`}
         >
             <div
@@ -64,7 +64,7 @@ export default function FeaturedProjectCard({
                 {!compact && (
                     <ul className="flex flex-wrap gap-2 pt-1" aria-label={translation.t("projectCard.technologiesLabel", { title })}>
                         {project.technologies.map((technology) => (
-                            <li key={technology} className="rounded-md border border-outline bg-surface px-2.5 py-1 text-xs font-medium text-muted">
+                            <li key={technology} className="rounded-md border border-outline bg-surface px-2.5 py-1 text-xs font-medium text-gold-light">
                                 {technology}
                             </li>
                         ))}
@@ -81,7 +81,7 @@ export default function FeaturedProjectCard({
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`action-button action-primary ${compact ? "w-full after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold lg:w-auto" : ""
+                        className={`action-button action-primary after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold ${compact ? "w-full lg:w-auto" : ""
                             }`}
                         aria-label={translation.t("projectCard.demoLabel", { title })}
                     >
@@ -95,7 +95,7 @@ export default function FeaturedProjectCard({
                         className={
                             compact
                                 ? "action-button relative z-20 w-full border-muted bg-background text-foreground hover:border-gold hover:text-gold-light lg:w-auto"
-                                : "action-button gap-2 border-muted bg-background text-foreground hover:border-gold hover:text-gold-light"
+                                : "action-button relative z-20 gap-2 border-muted bg-background text-foreground hover:border-gold hover:text-gold-light"
                         }
                         aria-label={translation.t("projectCard.repositoryLabel", { title })}
                     >

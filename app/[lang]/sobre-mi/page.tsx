@@ -123,7 +123,7 @@ export default async function AboutPage({
 
                         </div>
 
-                        <blockquote className="rounded-xl border border-outline bg-surface px-4 py-3 text-base italic leading-relaxed text-muted lg:text-lg">
+                        <blockquote className="rounded-xl border border-transparent bg-surface px-4 py-3 text-base italic leading-relaxed text-muted lg:text-lg">
                             &ldquo;{translation.t("about.profile.quote")}&rdquo;
                         </blockquote>
 
@@ -142,9 +142,8 @@ export default async function AboutPage({
                 {/* SUBSECTION - Identidad personal */}
 
                 <div className="order-first flex min-w-0 flex-col gap-4 md:order-none md:self-start">
-                    <div className="flex flex-col items-center gap-3 text-center">
-
-                        <div className="w-full max-w-44 overflow-hidden rounded-xl border border-outline md:max-w-80">
+                    <div className="mx-auto w-full max-w-44 overflow-hidden rounded-xl border border-gold/30 text-center md:max-w-80">
+                        <div>
                             <Image
                                 src={fotoPerfil}
                                 alt={translation.t("about.personalCard.portraitAlt")}
@@ -153,17 +152,19 @@ export default async function AboutPage({
                             />
                         </div>
 
-                        <h3 className="font-heading text-xl font-semibold">
-                            Agustín Lovagnini
-                        </h3>
-                        <p className="text-base font-medium text-gold">
-                            Full Stack Developer
-                        </p>
+                        <div className="flex flex-col gap-3 bg-surface px-3 py-4">
+                            <h3 className="font-heading text-xl font-semibold">
+                                Agustín Lovagnini
+                            </h3>
+                            <p className="text-base font-medium text-gold">
+                                Full Stack Developer
+                            </p>
+                        </div>
                     </div>
                 </div>
 
                 <div className="order-last md:col-span-2">
-                    <dl className="grid w-full grid-cols-1 gap-4 rounded-xl border border-outline bg-surface p-4 text-sm md:grid-cols-3 lg:text-base">
+                    <dl className="grid w-full grid-cols-1 gap-4 rounded-xl border border-gold/30 bg-surface p-4 text-sm md:grid-cols-3 lg:text-base">
 
                         <div>
                             <dt className="flex flex-row gap-1 text-gold font-light leading-tight tracking-wide opacity-95">
@@ -221,7 +222,7 @@ export default async function AboutPage({
                             { defaultValue: group.description }
                         );
                         return (
-                            <article key={group.id} className="flex min-w-0 flex-col gap-3 rounded-xl border border-outline bg-surface p-4">
+                            <article key={group.id} className="flex min-w-0 flex-col gap-3 rounded-xl border border-gold/30 bg-surface p-4">
                                 <div className="flex items-start justify-between gap-3">
                                     <h3 className="font-heading text-lg font-semibold">{title}</h3>
                                     <group.icon size={20} className="mt-1 shrink-0 text-gold-light" aria-hidden="true" />
@@ -261,7 +262,7 @@ export default async function AboutPage({
                     </p>
                 </header>
                 {/* SUBSECTION - Certificaciones académicas de Coderhouse */}
-                <div className="mb-5 w-full rounded-r-lg border-l-2 border-gold bg-surface px-4 py-3">
+                <div className="mb-5 w-full rounded-r-lg border border-gold/30 border-l-2 border-l-gold bg-surface px-4 py-3">
                     <h3 className="font-heading text-lg font-semibold text-gold-light">
                         {translation.t("about.education.academicTitle")}
                     </h3>
@@ -290,7 +291,7 @@ export default async function AboutPage({
                     {competencies.map((competency) => (
                         <article
                             key={competency.id}
-                            className="flex min-w-0 flex-col gap-3 rounded-xl border border-outline bg-surface p-4"
+                            className="flex min-w-0 flex-col gap-3 rounded-xl border border-gold/30 bg-surface p-4"
                         >
                             <div className="flex items-start gap-3">
                                 <competency.icon size={22} className="mt-0.5 shrink-0 text-gold-light" aria-hidden="true" />
@@ -315,7 +316,7 @@ export default async function AboutPage({
             {/* SECTION - Invitación a contactar */}
             <section
                 aria-labelledby="llamado-accion"
-                className="w-full rounded-xl border border-outline bg-surface p-5 md:p-6"
+                className="w-full rounded-xl border border-gold/30 bg-surface p-5 md:p-6"
             >
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div className="flex min-w-0 flex-col gap-2">

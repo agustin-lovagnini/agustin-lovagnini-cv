@@ -124,7 +124,7 @@ export default async function Home({
 
         {/* ITEM - Retrato de presentación */}
         <div className="mx-auto w-full max-w-44 md:col-start-2 md:row-start-1 md:row-span-2 md:max-w-80 lg:max-w-52">
-          <div className="overflow-hidden rounded-xl border border-outline">
+          <div className="overflow-hidden rounded-xl border border-gold/30">
             <Image
               src={fotoPerfil}
               alt={translation.t("home.portraitAlt")}
@@ -221,7 +221,7 @@ export default async function Home({
       {/* SECTION - Invitación a contactar */}
       <section
         aria-labelledby="llamado-accion"
-        className="w-full rounded-xl border border-outline bg-surface p-5 md:p-6"
+        className="w-full rounded-xl border border-gold/30 bg-surface p-5 md:p-6"
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>

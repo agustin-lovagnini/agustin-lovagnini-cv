@@ -60,7 +60,7 @@ export default function CertificationsList() {
                         </div>
 
                         <div className="mt-10">
-                            <div className="mb-5 w-full rounded-r-lg border-l-2 border-gold bg-surface px-4 py-3">
+                            <div className="mb-5 w-full rounded-xl border border-gold/30 bg-surface px-4 py-3">
                                 <h3 className="font-heading text-lg font-semibold text-gold-light">
                                     {t("about.education.complementaryTitle")}
                                 </h3>

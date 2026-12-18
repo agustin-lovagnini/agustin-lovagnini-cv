@@ -22,7 +22,7 @@ export default function CertificationCard({ certification, }: CertificationCardP
     });
 
     return (
-        <article className="flex h-full min-w-0 flex-col gap-3 rounded-xl border border-outline bg-surface p-4">
+        <article className="flex h-full min-w-0 flex-col gap-3 rounded-xl border border-gold/30 bg-surface p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-gold font-bold uppercase text-xs lg:text-sm">
                     {certification.institution}

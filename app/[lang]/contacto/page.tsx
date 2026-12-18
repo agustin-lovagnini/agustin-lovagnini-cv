@@ -97,7 +97,7 @@ export default async function ContactPage({
             {/* SUBSECTION - Contenedor: una columna en móvil y dos en pantallas grandes */}
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[3fr_2fr]">
                 {/* SECTION - Formulario de contacto */}
-                <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="formulario-contacto">
+                <section className="min-w-0 rounded-xl border border-gold/30 bg-surface p-5 md:p-6" aria-labelledby="formulario-contacto">
                     <h2 id="formulario-contacto" className="font-heading text-xl font-bold tracking-tight md:text-2xl">{translation.t("contact.form.title")}</h2>
                     <ContactForm />
                 </section>
@@ -105,7 +105,7 @@ export default async function ContactPage({
                 {/* SUBSECTION - Columna de tarjetas apiladas con separación */}
                 <div className="flex flex-col gap-4">
                     {/* SECTION - Disponibilidad actual */}
-                    <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="disponibilidad-actual">
+                    <section className="min-w-0 rounded-xl border border-gold/30 bg-surface p-5 md:p-6" aria-labelledby="disponibilidad-actual">
                         <h2
                             id="disponibilidad-actual"
                             className="sr-only"
@@ -123,7 +123,7 @@ export default async function ContactPage({
                     </section>
 
                     {/* SECTION - Canales de contacto */}
-                    <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="canales-de-contacto">
+                    <section className="min-w-0 rounded-xl border border-gold/30 bg-surface p-5 md:p-6" aria-labelledby="canales-de-contacto">
                         <h2
                             id="canales-de-contacto"
                             className="font-heading text-xl font-bold tracking-tight after:mt-3 after:block after:h-0.5 after:w-12 after:bg-gold md:text-2xl"
@@ -196,7 +196,7 @@ export default async function ContactPage({
                     </section>
 
                     {/* SECTION - Forma de trabajar */}
-                    <section className="min-w-0 rounded-xl border border-outline bg-surface p-5 md:p-6" aria-labelledby="garantia-del-contrato">
+                    <section className="min-w-0 rounded-xl border border-gold/30 bg-surface p-5 md:p-6" aria-labelledby="garantia-del-contrato">
                         <h2
                             id="garantia-del-contrato"
                             className="font-heading text-xl font-bold tracking-tight after:mt-3 after:block after:h-0.5 after:w-12 after:bg-gold md:text-2xl"
@@ -214,7 +214,7 @@ export default async function ContactPage({
             {/* SECTION - Invitación a conocer los proyectos */}
             <section
                 aria-labelledby="contacto-proyectos"
-                className="w-full rounded-xl border border-outline bg-surface p-5 md:p-6"
+                className="w-full rounded-xl border border-gold/30 bg-surface p-5 md:p-6"
             >
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div className="min-w-0">
