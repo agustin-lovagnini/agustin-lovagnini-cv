@@ -29,17 +29,17 @@ export default function FeaturedProjectCard({
     return (
         <article
             className={`grid grid-cols-1 rounded-xl border border-gold/30 bg-outline ${compact
-                ? "grid-rows-[auto_1fr] overflow-hidden"
+                ? "relative grid-rows-[auto_1fr] overflow-hidden"
                 : "group items-center gap-6 p-4 md:p-6 lg:grid-cols-2 lg:gap-10"
                 }`}
         >
             <div
-                className={`flex min-w-0 flex-col items-start gap-3 ${compact ? "h-full p-4" : ""
+                className={`flex min-w-0 flex-col items-start gap-3 ${compact ? "h-full p-4 lg:gap-1 lg:p-2" : ""
                     }`}
             >
 
                 <h3
-                    className={`font-heading font-bold leading-tight tracking-tight ${compact ? "text-xl" : "text-2xl md:text-3xl"
+                    className={`font-heading font-bold leading-tight tracking-tight ${compact ? "text-xl lg:text-lg" : "text-2xl md:text-3xl"
                         }`}
                 >
                     {title}
@@ -55,7 +55,7 @@ export default function FeaturedProjectCard({
                 )}
 
                 <p
-                    className={`leading-relaxed text-muted ${compact ? "text-base" : "text-base lg:text-lg"
+                    className={`leading-relaxed text-muted ${compact ? "text-base lg:text-sm lg:leading-5" : "text-base lg:text-lg"
                         }`}
                 >
                     {description}
@@ -73,7 +73,7 @@ export default function FeaturedProjectCard({
 
                 <div
                     className={`flex gap-3 ${compact
-                        ? "mt-auto w-full flex-col pt-3 lg:flex-row lg:flex-wrap"
+                        ? "mt-auto w-full flex-col pt-3 lg:flex-row lg:flex-wrap lg:pt-1"
                         : "mt-3 flex-wrap items-center"
                         }`}
                 >
@@ -81,7 +81,7 @@ export default function FeaturedProjectCard({
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`action-button action-primary ${compact ? "w-full lg:w-auto" : ""
+                        className={`action-button action-primary ${compact ? "w-full after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gold lg:w-auto" : ""
                             }`}
                         aria-label={translation.t("projectCard.demoLabel", { title })}
                     >
@@ -94,7 +94,7 @@ export default function FeaturedProjectCard({
                         rel="noopener noreferrer"
                         className={
                             compact
-                                ? "action-button w-full border-muted bg-background text-foreground hover:border-gold hover:text-gold-light lg:w-auto"
+                                ? "action-button relative z-20 w-full border-muted bg-background text-foreground hover:border-gold hover:text-gold-light lg:w-auto"
                                 : "action-button gap-2 border-muted bg-background text-foreground hover:border-gold hover:text-gold-light"
                         }
                         aria-label={translation.t("projectCard.repositoryLabel", { title })}
@@ -118,10 +118,10 @@ export default function FeaturedProjectCard({
                     height={project.imageHeight}
                     sizes={
                         compact
-                            ? "(min-width: 1536px) 475px, (min-width: 1024px) calc(33.333vw - 37.333px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
+                            ? "(min-width: 1440px) 443px, (min-width: 1024px) calc(33.333vw - 37.333px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
                             : "(min-width: 1440px) 668px, (min-width: 1024px) calc(50vw - 52px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
                     }
-                    className={compact ? "block h-auto w-full" : "block h-full w-full object-cover"}
+                    className={compact ? "block h-auto w-full lg:h-24 lg:object-cover lg:object-top" : "block h-full w-full object-cover"}
                 />
             </div>
         </article>

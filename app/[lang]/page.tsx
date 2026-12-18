@@ -82,34 +82,34 @@ export default async function Home({
   const featuredProjects = projects.filter((project) => project.featured);
 
   return (
-    <main className="mx-auto flex w-full max-w-384 flex-col gap-8 px-4 pt-8 pb-2 md:px-8 md:py-12">
+    <main className="mx-auto flex w-full max-w-360 flex-col gap-8 px-4 pt-8 pb-2 md:px-8 md:py-12 lg:gap-4 lg:py-4">
       {/* SECTION - Presentación personal */}
       <section
         aria-labelledby="presentacion-personal"
-        className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-x-10 md:gap-y-6"
+        className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-x-10 md:gap-y-6 lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-center lg:gap-x-80 lg:gap-y-3"
       >
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 lg:gap-2">
           <h1
             id="presentacion-personal"
-            className="font-heading text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl"
+            className="font-heading text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-4xl"
           >
             Agustín Lovagnini
             <span className="text-gold">.</span>
           </h1>
 
-          <div className="flex flex-col gap-1 md:gap-2">
-            <p className="font-heading text-2xl font-semibold text-gold md:text-3xl">
+          <div className="flex flex-col gap-1 md:gap-2 lg:gap-1">
+            <p className="font-heading text-2xl font-semibold text-gold md:text-3xl lg:text-2xl">
               Full Stack Developer
             </p>
 
-            <p className="font-heading text-lg font-medium leading-snug md:text-xl">
+            <p className="font-heading text-lg font-medium leading-snug md:text-xl lg:text-lg">
               <span className="text-gold-light">
                 {translation.t("home.taglineLead")}
               </span>{" "}
               {translation.t("home.taglineEnd")}
             </p>
 
-            <p className="max-w-[70ch] pt-2 text-base leading-relaxed text-muted md:pt-0 lg:text-lg">
+            <p className="max-w-[70ch] pt-2 text-base leading-relaxed text-muted md:pt-0 lg:max-w-none lg:leading-normal">
               <Trans
                 i18n={translation}
                 ns="common"
@@ -123,12 +123,12 @@ export default async function Home({
         </div>
 
         {/* ITEM - Retrato de presentación */}
-        <div className="mx-auto w-full max-w-44 md:col-start-2 md:row-start-1 md:row-span-2 md:max-w-80">
+        <div className="mx-auto w-full max-w-44 md:col-start-2 md:row-start-1 md:row-span-2 md:max-w-80 lg:max-w-52">
           <div className="overflow-hidden rounded-xl border border-outline">
             <Image
               src={fotoPerfil}
               alt={translation.t("home.portraitAlt")}
-              sizes="(min-width: 768px) 320px, 176px"
+              sizes="(min-width: 1024px) 208px, (min-width: 768px) 320px, 176px"
               className="aspect-square w-full object-cover object-center"
             />
           </div>
@@ -182,12 +182,12 @@ export default async function Home({
       <section aria-labelledby="proyectos-destacados" className="w-full">
         <h2
           id="proyectos-destacados"
-          className="font-heading text-2xl font-bold after:mt-2 after:block after:h-0.5 after:w-12 after:bg-gold md:text-3xl"
+          className="font-heading text-2xl font-bold after:mt-2 after:block after:h-0.5 after:w-12 after:bg-gold md:text-3xl lg:text-2xl"
         >
           {translation.t("home.featuredProjects")}
         </h2>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-3 lg:grid-cols-3">
           {featuredProjects.map((project) => (
             <FeaturedProjectCard
               key={project.id}
